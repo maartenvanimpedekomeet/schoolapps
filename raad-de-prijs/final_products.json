@@ -1,0 +1,1066 @@
+[
+ {
+  "name": "BONI appel jonagold",
+  "weight": "6st",
+  "price": 1.7,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/54/33/asset-3905433.jpg",
+  "cat": "appelen"
+ },
+ {
+  "name": "BONI Appel Magic Star",
+  "weight": "",
+  "price": 2.19,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/09/43/asset-3360943.jpg",
+  "cat": "appelen"
+ },
+ {
+  "name": "BONI Appel Jonagored",
+  "weight": "",
+  "price": 2.19,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/47/29/asset-3934729.jpg",
+  "cat": "appelen"
+ },
+ {
+  "name": "BONI Royal Gala",
+  "weight": "6st",
+  "price": 2.33,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/32/95/asset-3933295.jpg",
+  "cat": "appelen"
+ },
+ {
+  "name": "BONI mini appelen",
+  "weight": "8st",
+  "price": 2.45,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/52/82/asset-3865282.jpg",
+  "cat": "appelen"
+ },
+ {
+  "name": "Granny Smith appel",
+  "weight": "",
+  "price": 2.49,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/89/05/asset-388905.jpg",
+  "cat": "appelen"
+ },
+ {
+  "name": "BONI mini Jonagold",
+  "weight": "6-8st",
+  "price": 2.49,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/35/26/asset-3833526.jpg",
+  "cat": "appelen"
+ },
+ {
+  "name": "BONI appel Magic Star",
+  "weight": "6st",
+  "price": 2.69,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/32/96/asset-3933296.jpg",
+  "cat": "appelen"
+ },
+ {
+  "name": "Appel Delbare",
+  "weight": "6st",
+  "price": 3.39,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/11/51/asset-2551151.jpg",
+  "cat": "appelen"
+ },
+ {
+  "name": "tomaten extra",
+  "weight": "",
+  "price": 1.29,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/71/29/asset-1147129.jpg",
+  "cat": "tomaten"
+ },
+ {
+  "name": "EVERYDAY Kerstomaten",
+  "weight": "500g",
+  "price": 1.75,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/60/54/asset-3856054.jpg",
+  "cat": "tomaten"
+ },
+ {
+  "name": "BONI SNOEPTOMAATJES",
+  "weight": "500g",
+  "price": 1.89,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/58/80/asset-3855880.jpg",
+  "cat": "tomaten"
+ },
+ {
+  "name": "EVERYDAY pruimtomaten",
+  "weight": "1kg",
+  "price": 2.69,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/60/56/asset-3856056.jpg",
+  "cat": "tomaten"
+ },
+ {
+  "name": "San Marzano Romatomaat",
+  "weight": "",
+  "price": 2.78,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/99/32/asset-2789932.jpg",
+  "cat": "tomaten"
+ },
+ {
+  "name": "Tomaat Ruby Red",
+  "weight": "500g",
+  "price": 2.99,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/81/35/asset-4088135.jpg",
+  "cat": "tomaten"
+ },
+ {
+  "name": "BONI Cherrytomaten",
+  "weight": "250g",
+  "price": 3.49,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/60/53/asset-3856053.jpg",
+  "cat": "tomaten"
+ },
+ {
+  "name": "STOFFELS Toma'Tapas",
+  "weight": "450g",
+  "price": 3.58,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/71/29/asset-4097129.jpg",
+  "cat": "tomaten"
+ },
+ {
+  "name": "Honingtomaten",
+  "weight": "180g",
+  "price": 4.04,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/24/05/asset-3942405.jpg",
+  "cat": "tomaten"
+ },
+ {
+  "name": "EVERYDAY Halfvolle melk brik",
+  "weight": "1L",
+  "price": 0.85,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/37/38/asset-4113738.jpg",
+  "cat": "melk"
+ },
+ {
+  "name": "BONI halfvolle melk PET",
+  "weight": "1L",
+  "price": 0.95,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/04/40/asset-4080440.jpg",
+  "cat": "melk"
+ },
+ {
+  "name": "CAMPINA Halfvolle melk PET",
+  "weight": "1L",
+  "price": 1.36,
+  "img": "https://static.colruytgroup.com/images/200x200/nl_be/46/69/asset-4104669.jpg",
+  "cat": "melk"
+ },
+ {
+  "name": "BONI BIO Halfvolle melk brik",
+  "weight": "1L",
+  "price": 1.29,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/83/76/asset-3028376.jpg",
+  "cat": "melk"
+ },
+ {
+  "name": "BONI Halfvolle melk Ardennen brik",
+  "weight": "1L",
+  "price": 1.05,
+  "img": "https://static.colruytgroup.com/images/200x200/nl_be/81/12/asset-3028112.jpg",
+  "cat": "melk"
+ },
+ {
+  "name": "FAIREBEL halfvolle melk brik",
+  "weight": "1L",
+  "price": 1.34,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/49/40/asset-2634940.jpg",
+  "cat": "melk"
+ },
+ {
+  "name": "BONI halfvolle melk brik",
+  "weight": "6x20cl",
+  "price": 1.99,
+  "img": "https://static.colruytgroup.com/images/200x200/nl_be/37/53/asset-4113753.jpg",
+  "cat": "melk"
+ },
+ {
+  "name": "CAMPINA Halfvol brik",
+  "weight": "1,5L",
+  "price": 1.99,
+  "img": "https://static.colruytgroup.com/images/200x200/nl_be/88/24/asset-4128824.jpg",
+  "cat": "melk"
+ },
+ {
+  "name": "EVERYDAY yoghurt mager Brik",
+  "weight": "1L",
+  "price": 0.89,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/28/14/asset-382814.jpg",
+  "cat": "yoghurt"
+ },
+ {
+  "name": "BONI Skyr natuur",
+  "weight": "500g",
+  "price": 1.39,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/87/10/asset-3928710.jpg",
+  "cat": "yoghurt"
+ },
+ {
+  "name": "EVERYDAY yoghurt vol Brik",
+  "weight": "1L",
+  "price": 1.49,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/10/81/asset-521081.jpg",
+  "cat": "yoghurt"
+ },
+ {
+  "name": "BONI Griekse yoghurt natuur 0%vg",
+  "weight": "2x170g",
+  "price": 1.69,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/01/78/asset-4130178.jpg",
+  "cat": "yoghurt"
+ },
+ {
+  "name": "ALPRO natuur",
+  "weight": "500g",
+  "price": 1.99,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/63/32/asset-4076332.jpg",
+  "cat": "yoghurt"
+ },
+ {
+  "name": "OIKOS volle yogh. natuur",
+  "weight": "4x115g",
+  "price": 2.59,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/62/48/asset-2356248.jpg",
+  "cat": "yoghurt"
+ },
+ {
+  "name": "PUR NATUR yoghurt vol natuur bio",
+  "weight": "750g",
+  "price": 2.99,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/38/29/asset-3373829.jpg",
+  "cat": "yoghurt"
+ },
+ {
+  "name": "OIKOS volle yogh. natuur",
+  "weight": "480g",
+  "price": 3.49,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/38/33/asset-3373833.jpg",
+  "cat": "yoghurt"
+ },
+ {
+  "name": "ARLA Skyr Natuur",
+  "weight": "1kg",
+  "price": 4.69,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/55/53/asset-3965553.jpg",
+  "cat": "yoghurt"
+ },
+ {
+  "name": "EVERYDAY cola regular",
+  "weight": "50cl",
+  "price": 0.25,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/47/76/asset-1524776.jpg",
+  "cat": "cola"
+ },
+ {
+  "name": "COCA-COLA Regular Original Taste",
+  "weight": "15cl",
+  "price": 0.54,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/47/17/asset-2554717.jpg",
+  "cat": "cola"
+ },
+ {
+  "name": "PEPSI Cola Original Taste",
+  "weight": "33cl",
+  "price": 0.67,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/48/70/asset-3424870.jpg",
+  "cat": "cola"
+ },
+ {
+  "name": "COCA-COLA Regular Original Taste",
+  "weight": "33cl",
+  "price": 0.83,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/48/06/asset-3824806.jpg",
+  "cat": "cola"
+ },
+ {
+  "name": "COCA-COLA Regular Origin. Taste PET",
+  "weight": "25cl",
+  "price": 1.03,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/91/22/asset-3209122.jpg",
+  "cat": "cola"
+ },
+ {
+  "name": "COCA-COLA Zero Sugar PET",
+  "weight": "25cl",
+  "price": 1.05,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/91/25/asset-3209125.jpg",
+  "cat": "cola"
+ },
+ {
+  "name": "COCA-COLA Regular Original Taste",
+  "weight": "50cl",
+  "price": 1.37,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/90/15/asset-3209015.jpg",
+  "cat": "cola"
+ },
+ {
+  "name": "COCA-COLA Zero Sugar",
+  "weight": "1,5L",
+  "price": 2.33,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/35/58/asset-3643558.jpg",
+  "cat": "cola"
+ },
+ {
+  "name": "COCA-COLA Regular Original Taste",
+  "weight": "2L",
+  "price": 2.99,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/90/13/asset-3209013.jpg",
+  "cat": "cola"
+ },
+ {
+  "name": "EVERYDAY chips zout",
+  "weight": "200g",
+  "price": 0.79,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/02/00/asset-3310200.jpg",
+  "cat": "chips"
+ },
+ {
+  "name": "BONI chips paprika ribble",
+  "weight": "200g",
+  "price": 0.95,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/01/62/asset-4040162.jpg",
+  "cat": "chips"
+ },
+ {
+  "name": "LAY'S Bugles cheese",
+  "weight": "170g",
+  "price": 1.61,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/10/46/asset-4171046.jpg",
+  "cat": "chips"
+ },
+ {
+  "name": "PRINGLES Hot Paprika",
+  "weight": "165g",
+  "price": 1.69,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/25/60/asset-3912560.jpg",
+  "cat": "chips"
+ },
+ {
+  "name": "LAY'S OVEN BAKED Roasted paprika",
+  "weight": "150g",
+  "price": 1.79,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/25/91/asset-2732591.jpg",
+  "cat": "chips"
+ },
+ {
+  "name": "CROKY paprika",
+  "weight": "200g",
+  "price": 1.83,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/96/99/asset-2979699.jpg",
+  "cat": "chips"
+ },
+ {
+  "name": "LAY'S MAX Paprika",
+  "weight": "275g",
+  "price": 1.99,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/77/66/asset-3497766.jpg",
+  "cat": "chips"
+ },
+ {
+  "name": "LAY'S MAX Naturel",
+  "weight": "275g",
+  "price": 2.15,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/77/68/asset-3497768.jpg",
+  "cat": "chips"
+ },
+ {
+  "name": "LAY'S Paprika",
+  "weight": "300g",
+  "price": 2.19,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/14/01/asset-3731401.jpg",
+  "cat": "chips"
+ },
+ {
+  "name": "MENTOS fruit",
+  "weight": "4x37,5g",
+  "price": 1.25,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/44/93/asset-3744493.jpg",
+  "cat": "snoep"
+ },
+ {
+  "name": "EVERYDAY parijse gommen",
+  "weight": "500g",
+  "price": 1.99,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/80/58/asset-3348058.jpg",
+  "cat": "snoep"
+ },
+ {
+  "name": "HARIBO snoep kersen",
+  "weight": "500g",
+  "price": 2.1,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/17/98/asset-1721798.jpg",
+  "cat": "snoep"
+ },
+ {
+  "name": "HARIBO snoep geel-roze perziken",
+  "weight": "500g",
+  "price": 2.15,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/18/01/asset-1721801.jpg",
+  "cat": "snoep"
+ },
+ {
+  "name": "EVERYDAY snoep zure beertjes",
+  "weight": "500g",
+  "price": 2.38,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/24/27/asset-3522427.jpg",
+  "cat": "snoep"
+ },
+ {
+  "name": "FRISK Clean Breath peppermint",
+  "weight": "35g",
+  "price": 2.49,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/05/92/asset-1450592.jpg",
+  "cat": "snoep"
+ },
+ {
+  "name": "MENTOS PURE FRESH fresh mint",
+  "weight": "55st 110g",
+  "price": 2.99,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/67/60/asset-1796760.jpg",
+  "cat": "snoep"
+ },
+ {
+  "name": "BONI gummies mix",
+  "weight": "600g",
+  "price": 3.58,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/20/03/asset-4112003.jpg",
+  "cat": "snoep"
+ },
+ {
+  "name": "M&M's Peanut",
+  "weight": "400g",
+  "price": 4.39,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/53/24/asset-3885324.jpg",
+  "cat": "snoep"
+ },
+ {
+  "name": "EVERYDAY chocolade melk",
+  "weight": "200g",
+  "price": 1.42,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/46/37/asset-3744637.jpg",
+  "cat": "chocolade"
+ },
+ {
+  "name": "EVERYDAY chocolade wit",
+  "weight": "200g",
+  "price": 1.64,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/46/28/asset-3744628.jpg",
+  "cat": "chocolade"
+ },
+ {
+  "name": "BONI choc. ivoorkust 72% puur FT",
+  "weight": "100g",
+  "price": 1.85,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/53/62/asset-3745362.jpg",
+  "cat": "chocolade"
+ },
+ {
+  "name": "KINDER JOY verrassing",
+  "weight": "3x20g",
+  "price": 2.85,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/76/52/asset-4117652.jpg",
+  "cat": "chocolade"
+ },
+ {
+  "name": "CÔTE D'OR melkchocolade",
+  "weight": "150g",
+  "price": 2.89,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/39/60/asset-3993960.jpg",
+  "cat": "chocolade"
+ },
+ {
+  "name": "KINDER Maxi T10",
+  "weight": "210g",
+  "price": 3.31,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/10/23/asset-2641023.jpg",
+  "cat": "chocolade"
+ },
+ {
+  "name": "LU Cha-Cha",
+  "weight": "12x27g",
+  "price": 4.89,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/53/32/asset-3885332.jpg",
+  "cat": "chocolade"
+ },
+ {
+  "name": "MALTESERS Maxi Pack",
+  "weight": "400g",
+  "price": 5.11,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/67/52/asset-1806752.jpg",
+  "cat": "chocolade"
+ },
+ {
+  "name": "KINDER Bueno",
+  "weight": "10x43g",
+  "price": 6.86,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/07/06/asset-2080706.jpg",
+  "cat": "chocolade"
+ },
+ {
+  "name": "BONI Cookies chocolade",
+  "weight": "225g",
+  "price": 0.88,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/01/63/asset-4120163.jpg",
+  "cat": "koeken"
+ },
+ {
+  "name": "EVERYDAY Luikse wafels",
+  "weight": "10x55g",
+  "price": 1.29,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/07/03/asset-2080703.jpg",
+  "cat": "koeken"
+ },
+ {
+  "name": "BONI cake Madeleines",
+  "weight": "10st 10x25g",
+  "price": 1.39,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/39/28/asset-4063928.jpg",
+  "cat": "koeken"
+ },
+ {
+  "name": "BONI Cookies triple chocolate",
+  "weight": "200g",
+  "price": 1.39,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/29/22/asset-2762922.jpg",
+  "cat": "koeken"
+ },
+ {
+  "name": "LU PRINCE koeken chocolade",
+  "weight": "300g",
+  "price": 1.49,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/46/51/asset-4124651.jpg",
+  "cat": "koeken"
+ },
+ {
+  "name": "DINOSAURUS koeken chocolade",
+  "weight": "4st 225g",
+  "price": 1.75,
+  "img": "https://static.colruytgroup.com/images/200x200/nl_be/74/20/asset-3167420.jpg",
+  "cat": "koeken"
+ },
+ {
+  "name": "SUZY Luikse wafels",
+  "weight": "8st 400g",
+  "price": 2.49,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/71/29/asset-4147129.jpg",
+  "cat": "koeken"
+ },
+ {
+  "name": "LOTUS Madeleine",
+  "weight": "16st 16x25g",
+  "price": 2.59,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/48/30/asset-3924830.jpg",
+  "cat": "koeken"
+ },
+ {
+  "name": "CRUMBEL mini wafel",
+  "weight": "250g",
+  "price": 3.85,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/89/21/asset-3938921.jpg",
+  "cat": "koeken"
+ },
+ {
+  "name": "EVERYDAY wit brood gesneden",
+  "weight": "800g",
+  "price": 0.95,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/19/72/asset-1871972.jpg",
+  "cat": "brood"
+ },
+ {
+  "name": "BONI toastbrood",
+  "weight": "500g",
+  "price": 1.15,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/85/59/asset-3228559.jpg",
+  "cat": "brood"
+ },
+ {
+  "name": "BONI Hamburgerbrood MAXI",
+  "weight": "330g",
+  "price": 1.39,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/29/91/asset-3432991.jpg",
+  "cat": "brood"
+ },
+ {
+  "name": "BONI hoevebrood bruin",
+  "weight": "800g",
+  "price": 1.79,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/61/63/asset-656163.jpg",
+  "cat": "brood"
+ },
+ {
+  "name": "BROOD VAN SOMA Waldkorn",
+  "weight": "375g",
+  "price": 1.79,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/74/63/asset-3547463.jpg",
+  "cat": "brood"
+ },
+ {
+  "name": "BONI Rustieke speltbroodjes",
+  "weight": "4st 300g",
+  "price": 2.49,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/08/88/asset-2000888.jpg",
+  "cat": "brood"
+ },
+ {
+  "name": "BOERKENS' volkorenbrood",
+  "weight": "600g",
+  "price": 2.99,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/83/62/asset-4018362.jpg",
+  "cat": "brood"
+ },
+ {
+  "name": "SCHÄR brood wit Classic glutenvrij",
+  "weight": "300g",
+  "price": 2.99,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/88/50/asset-3448850.jpg",
+  "cat": "brood"
+ },
+ {
+  "name": "HARRYS mie natuur",
+  "weight": "650g",
+  "price": 4.01,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/42/79/asset-3334279.jpg",
+  "cat": "brood"
+ },
+ {
+  "name": "EVERYDAY Toiletpapier",
+  "weight": "4l 152v 6r",
+  "price": 2.28,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/46/33/asset-2964633.jpg",
+  "cat": "toiletpapier"
+ },
+ {
+  "name": "EVERYDAY toiletpapier sterk",
+  "weight": "3l 180v 12r",
+  "price": 3.84,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/13/02/asset-3711302.jpg",
+  "cat": "toiletpapier"
+ },
+ {
+  "name": "BONI toiletpapier Décor",
+  "weight": "4l 150v 16r",
+  "price": 5.59,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/33/72/asset-3613372.jpg",
+  "cat": "toiletpapier"
+ },
+ {
+  "name": "BONI toiletpapier comfort",
+  "weight": "2l 162v 16r",
+  "price": 6.99,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/33/73/asset-3613373.jpg",
+  "cat": "toiletpapier"
+ },
+ {
+  "name": "SCOTTEX toiletpapier decor",
+  "weight": "2l 140v 24r",
+  "price": 11.99,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/99/27/asset-4099927.jpg",
+  "cat": "toiletpapier"
+ },
+ {
+  "name": "COSYNEL toiletpapier",
+  "weight": "3l 127v 18r",
+  "price": 10.59,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/12/50/asset-3441250.jpg",
+  "cat": "toiletpapier"
+ },
+ {
+  "name": "BONI ECO toiletpapier",
+  "weight": "3l 200v 6r",
+  "price": 2.39,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/66/80/asset-3336680.jpg",
+  "cat": "toiletpapier"
+ },
+ {
+  "name": "NALYS toiletpapier Soft",
+  "weight": "2l 130v 24r",
+  "price": 9.58,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/66/85/asset-3536685.jpg",
+  "cat": "toiletpapier"
+ },
+ {
+  "name": "SIGNAL tandpasta pure adem",
+  "weight": "75ml",
+  "price": 1.99,
+  "img": "https://static.colruytgroup.com/images/200x200/nl_be/36/62/asset-2843662.jpg",
+  "cat": "tandpasta"
+ },
+ {
+  "name": "COLGATE tp sensation white",
+  "weight": "75ml",
+  "price": 1.99,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/04/39/asset-4080439.jpg",
+  "cat": "tandpasta"
+ },
+ {
+  "name": "SIGNAL tb Classic Fresh hard",
+  "weight": "1st",
+  "price": 2.49,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/28/55/asset-902855.jpg",
+  "cat": "tandpasta"
+ },
+ {
+  "name": "SENSODYNE tandpasta Fresh Mint",
+  "weight": "75ml",
+  "price": 2.99,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/44/62/asset-4124462.jpg",
+  "cat": "tandpasta"
+ },
+ {
+  "name": "ORAL-B Complete TP Protect & Clean",
+  "weight": "75ml",
+  "price": 2.99,
+  "img": "https://static.colruytgroup.com/images/200x200/nl_be/20/84/asset-4072084.jpg",
+  "cat": "tandpasta"
+ },
+ {
+  "name": "SENSODYNE tp gevoelig tandvlees",
+  "weight": "75ml",
+  "price": 4.12,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/45/83/asset-4094583.jpg",
+  "cat": "tandpasta"
+ },
+ {
+  "name": "COLGATE TOTAL whitening",
+  "weight": "75ml",
+  "price": 4.29,
+  "img": "https://static.colruytgroup.com/images/200x200/nl_be/08/16/asset-3900816.jpg",
+  "cat": "tandpasta"
+ },
+ {
+  "name": "PARODONTAX tandpasta original",
+  "weight": "75ml",
+  "price": 4.79,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/44/64/asset-4124464.jpg",
+  "cat": "tandpasta"
+ },
+ {
+  "name": "ELMEX tandpasta Sensitive",
+  "weight": "75ml",
+  "price": 5.79,
+  "img": "https://static.colruytgroup.com/images/200x200/nl_be/04/33/asset-4080433.jpg",
+  "cat": "tandpasta"
+ },
+ {
+  "name": "EVERYDAY hoorntjes vanille-ijs",
+  "weight": "8x120ml",
+  "price": 1.45,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/12/35/asset-2201235.jpg",
+  "cat": "ijs"
+ },
+ {
+  "name": "BONI Waterijsje Torpedo Raket",
+  "weight": "10x55ml",
+  "price": 1.64,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/08/23/asset-4040823.jpg",
+  "cat": "ijs"
+ },
+ {
+  "name": "BONI Vanille ijs",
+  "weight": "1,5L",
+  "price": 1.78,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/27/95/asset-3942795.jpg",
+  "cat": "ijs"
+ },
+ {
+  "name": "BONI Jumbo Chocolade",
+  "weight": "6x100ml",
+  "price": 1.99,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/17/03/asset-3771703.jpg",
+  "cat": "ijs"
+ },
+ {
+  "name": "BONI Ijs Mini Mix",
+  "weight": "12x50ml",
+  "price": 2.83,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/92/45/asset-3769245.jpg",
+  "cat": "ijs"
+ },
+ {
+  "name": "EVERYDAY vanille ijs",
+  "weight": "2,5L",
+  "price": 2.99,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/53/03/asset-625303.jpg",
+  "cat": "ijs"
+ },
+ {
+  "name": "B&J Cookie Dough",
+  "weight": "465ml",
+  "price": 3.43,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/03/15/asset-4120315.jpg",
+  "cat": "ijs"
+ },
+ {
+  "name": "MAGNUM Almond",
+  "weight": "8x100ml",
+  "price": 6.12,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/36/27/asset-4113627.jpg",
+  "cat": "ijs"
+ },
+ {
+  "name": "IJSBOERKE roomijs vanille",
+  "weight": "2,5L",
+  "price": 11.22,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/37/19/asset-593719.jpg",
+  "cat": "ijs"
+ },
+ {
+  "name": "EVERYDAY correctieroller",
+  "weight": "2st",
+  "price": 0.67,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/00/75/asset-1780075.jpg",
+  "cat": "schrijfwaren"
+ },
+ {
+  "name": "EVERYDAY Cursusblok geruit A4",
+  "weight": "2st",
+  "price": 1.58,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/09/95/asset-3360995.jpg",
+  "cat": "schrijfwaren"
+ },
+ {
+  "name": "PRITT Lijmstift",
+  "weight": "22g",
+  "price": 2.49,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/33/37/asset-4113337.jpg",
+  "cat": "schrijfwaren"
+ },
+ {
+  "name": "BONI tabblad",
+  "weight": "3x6st",
+  "price": 2.5,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/84/66/asset-3918466.jpg",
+  "cat": "schrijfwaren"
+ },
+ {
+  "name": "BIC balpen M10",
+  "weight": "4st",
+  "price": 3.19,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/31/32/asset-4113132.jpg",
+  "cat": "schrijfwaren"
+ },
+ {
+  "name": "BIC Potlood HB +3 gommen gr",
+  "weight": "10st",
+  "price": 3.49,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/33/35/asset-4113335.jpg",
+  "cat": "schrijfwaren"
+ },
+ {
+  "name": "BIC M10 balpen blauw medium",
+  "weight": "4st",
+  "price": 3.5,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/31/31/asset-4113131.jpg",
+  "cat": "schrijfwaren"
+ },
+ {
+  "name": "BIC Matic vulpotlood pastel 0.7mm",
+  "weight": "5st",
+  "price": 5.06,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/86/71/asset-3888671.jpg",
+  "cat": "schrijfwaren"
+ },
+ {
+  "name": "TIPP-EX Mini Pocket Mouse Fun",
+  "weight": "4st",
+  "price": 9.23,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/36/89/asset-4113689.jpg",
+  "cat": "schrijfwaren"
+ },
+ {
+  "name": "EVERYDAY mozzarella",
+  "weight": "125g",
+  "price": 0.69,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/69/59/asset-596959.jpg",
+  "cat": "kaas"
+ },
+ {
+  "name": "BONI Cheddar 10 sneden",
+  "weight": "250g",
+  "price": 1.68,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/98/47/asset-1769847.jpg",
+  "cat": "kaas"
+ },
+ {
+  "name": "DELIZIOSA Burrata",
+  "weight": "150g",
+  "price": 1.86,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/78/78/asset-2747878.jpg",
+  "cat": "kaas"
+ },
+ {
+  "name": "PINDOS Feta",
+  "weight": "200g",
+  "price": 1.99,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/49/14/asset-2794914.jpg",
+  "cat": "kaas"
+ },
+ {
+  "name": "CAPRICE DES DIEUX kaas zacht",
+  "weight": "200g",
+  "price": 2.49,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/31/04/asset-743104.jpg",
+  "cat": "kaas"
+ },
+ {
+  "name": "BONI mascarpone Pot",
+  "weight": "500g",
+  "price": 2.58,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/36/51/asset-3953651.jpg",
+  "cat": "kaas"
+ },
+ {
+  "name": "PHILADELPHIA original",
+  "weight": "330g",
+  "price": 2.73,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/06/07/asset-4120607.jpg",
+  "cat": "kaas"
+ },
+ {
+  "name": "EVERYDAY gouda jong sn.zond.korst",
+  "weight": "500g",
+  "price": 3.18,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/11/67/asset-1971167.jpg",
+  "cat": "kaas"
+ },
+ {
+  "name": "SALAKIS feta classic",
+  "weight": "150g",
+  "price": 3.58,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/11/14/asset-2421114.jpg",
+  "cat": "kaas"
+ },
+ {
+  "name": "EVERYDAY Plat water",
+  "weight": "50cl",
+  "price": 0.15,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/31/71/asset-1493171.jpg",
+  "cat": "water"
+ },
+ {
+  "name": "EVERYDAY bruisend water",
+  "weight": "1,5L",
+  "price": 0.32,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/16/77/asset-3921677.jpg",
+  "cat": "water"
+ },
+ {
+  "name": "SPA REINE Plat water",
+  "weight": "1L",
+  "price": 0.75,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/72/45/asset-3827245.jpg",
+  "cat": "water"
+ },
+ {
+  "name": "VITTEL plat water",
+  "weight": "1,5L",
+  "price": 0.78,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/32/50/asset-4023250.jpg",
+  "cat": "water"
+ },
+ {
+  "name": "SAN PELLEGRINO lichtbruisend water",
+  "weight": "1L",
+  "price": 0.86,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/47/69/asset-1714769.jpg",
+  "cat": "water"
+ },
+ {
+  "name": "EVIAN plat water",
+  "weight": "1,5L",
+  "price": 0.91,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/63/31/asset-1336331.jpg",
+  "cat": "water"
+ },
+ {
+  "name": "CHAUDFONTAINE plat water",
+  "weight": "1,5L",
+  "price": 0.98,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/90/14/asset-3209014.jpg",
+  "cat": "water"
+ },
+ {
+  "name": "SPA INTENSE bruisend water",
+  "weight": "1,5L",
+  "price": 1.04,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/83/00/asset-3908300.jpg",
+  "cat": "water"
+ },
+ {
+  "name": "EVERYDAY Plat water",
+  "weight": "5L",
+  "price": 1.35,
+  "img": "https://static.colruytgroup.com/images/200x200/nl_be/05/71/asset-540571.jpg",
+  "cat": "water"
+ },
+ {
+  "name": "ANCO paneermeel peterselie paprika",
+  "weight": "200g",
+  "price": 3.19,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/27/23/asset-822723.jpg",
+  "cat": "curated"
+ },
+ {
+  "name": "Nutella chocopasta met hazelnoten",
+  "weight": "200g",
+  "price": 2.39,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/98/41/asset-849841.jpg",
+  "cat": "curated"
+ },
+ {
+  "name": "Boni bananen ±1kg",
+  "weight": "",
+  "price": 1.99,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/21/36/asset-4132136.jpg",
+  "cat": "curated"
+ },
+ {
+  "name": "Boni Pizza Premium 5 kazen",
+  "weight": "390g",
+  "price": 2.99,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/05/22/asset-3970522.jpg",
+  "cat": "curated"
+ },
+ {
+  "name": "Everyday appelsap",
+  "weight": "1L",
+  "price": 0.57,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/42/77/asset-3334277.jpg",
+  "cat": "curated"
+ },
+ {
+  "name": "Dreft Original afwasmiddel",
+  "weight": "5L",
+  "price": 16.99,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/31/99/asset-2503199.jpg",
+  "cat": "curated"
+ },
+ {
+  "name": "Pur Natur yoghurt woudvruchten bio",
+  "weight": "500g",
+  "price": 3.65,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/37/18/asset-2723718.jpg",
+  "cat": "curated"
+ },
+ {
+  "name": "Everyday wortelen",
+  "weight": "2kg",
+  "price": 1.43,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/80/37/asset-608037.jpg",
+  "cat": "curated"
+ },
+ {
+  "name": "Senseo koffiepads Classic 36 pads",
+  "weight": "",
+  "price": 4.49,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/30/85/asset-2413085.jpg",
+  "cat": "curated"
+ },
+ {
+  "name": "Haribo snoepmix Worldmix",
+  "weight": "400g",
+  "price": 2.65,
+  "img": "https://static.colruytgroup.com/images/200x200/std.lang.all/18/02/asset-1721802.jpg",
+  "cat": "curated"
+ }
+]
