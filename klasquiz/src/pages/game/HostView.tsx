@@ -43,6 +43,7 @@ export default function HostView() {
   const [screen, setScreen] = useState<Screen>('question')
   const [timerActive, setTimerActive] = useState(false)
   const [showNames, setShowNames] = useState(false)
+  const [reviewing, setReviewing] = useState(false)
   const [shuffleQuestions, setShuffleQuestions] = useState(false)
   const [hideScores, setHideScores] = useState(false)
   const [weakThreshold, setWeakThreshold] = useState(60)
@@ -133,10 +134,12 @@ export default function HostView() {
     const { data } = await supabase.from('players').select('*').eq('session_id', sessionId)
     if (data) setPlayers(data)
     setShowNames(false)
+    setReviewing(false)
     setScreen('results')
   }
 
   async function goToLeaderboard() {
+    setReviewing(false)
     if (hideScores) { await nextQuestion(); return }
     setScreen('leaderboard')
   }
@@ -151,6 +154,7 @@ export default function HostView() {
       setSession(s => s ? { ...s, status: 'finished' } : s)
       return
     }
+    setReviewing(false)
     setScreen('question')
     setResponses([])
     await supabase.from('game_sessions').update({ current_question_index: next, answer_visible: false }).eq('id', sessionId)
@@ -213,6 +217,15 @@ export default function HostView() {
     ? rawOptions
     : seededShuffle(rawOptions, seed)
   const currentResponses = responses.filter(r => currentQ && r.question_id === currentQ.id)
+  // Meerdere juiste antwoorden: de gekozen opties staan als JSON-lijst in response_text (option_id is dan null)
+  function chosenOptionIds(r: Response): string[] {
+    if (r.option_id) return [r.option_id]
+    if (currentQ?.question_type === 'drag_order' || !r.response_text) return []
+    try {
+      const ids = JSON.parse(r.response_text)
+      return Array.isArray(ids) ? ids.filter((x): x is string => typeof x === 'string') : []
+    } catch { return [] }
+  }
   const topPlayers = [...players].sort((a, b) => b.total_score - a.total_score).slice(0, 5)
 
   // Auto-advance to results when all players answered (not for brainstorm)
@@ -373,7 +386,7 @@ export default function HostView() {
   }
 
   // Drag order results: correct order + per-student submitted orders
-  if (screen === 'results' && currentQ?.question_type === 'drag_order') {
+  if (screen === 'results' && !reviewing && currentQ?.question_type === 'drag_order') {
     const correctOrder = [...currentQ.options].sort((a, b) => (a.correct_order ?? 0) - (b.correct_order ?? 0))
     const dragResponses = currentResponses.filter(r => r.response_text)
     return (
@@ -445,6 +458,9 @@ export default function HostView() {
           )}
         </div>
         <div className="px-6 py-4 flex items-center justify-end gap-3 border-t border-gray-800">
+          <Button size="lg" variant="ghost" onClick={() => setReviewing(true)} className="text-gray-300 border border-gray-600 hover:bg-gray-800">
+            <Eye size={18} /> Bekijk vraag opnieuw
+          </Button>
           <Button size="lg" variant="secondary" onClick={nextQuestion}>
             <ChevronRight size={18} /> Volgende vraag
           </Button>
@@ -457,7 +473,7 @@ export default function HostView() {
   }
 
   // Pin results: dot cloud on image
-  if (screen === 'results' && currentQ?.question_type === 'pin') {
+  if (screen === 'results' && !reviewing && currentQ?.question_type === 'pin') {
     const pinResponses = currentResponses.filter(r => r.response_x != null && r.response_y != null)
     const correctCount = pinResponses.filter(r => r.is_correct).length
     const zone = currentQ.zone_polygon ?? []
@@ -521,6 +537,9 @@ export default function HostView() {
             {showNames ? <><EyeOff size={16} /> Verberg namen</> : <><Eye size={16} /> Toon namen</>}
           </Button>
           <div className="flex items-center gap-3">
+            <Button size="lg" variant="ghost" onClick={() => setReviewing(true)} className="text-gray-300 border border-gray-600 hover:bg-gray-800">
+              <Eye size={18} /> Bekijk vraag opnieuw
+            </Button>
             <Button size="lg" variant="secondary" onClick={nextQuestion}>
               <ChevronRight size={18} /> Volgende vraag
             </Button>
@@ -534,10 +553,10 @@ export default function HostView() {
   }
 
   // Results screen: answer distribution
-  if (screen === 'results' && currentQ) {
+  if (screen === 'results' && !reviewing && currentQ) {
     const total = currentResponses.length
     const breakdown = visibleOptions.map((opt, i) => {
-      const respondents = currentResponses.filter(r => r.option_id === opt.id)
+      const respondents = currentResponses.filter(r => chosenOptionIds(r).includes(opt.id))
       const playerNames = respondents
         .map(r => players.find(p => p.id === r.player_id)?.nickname)
         .filter(Boolean) as string[]
@@ -621,6 +640,9 @@ export default function HostView() {
             {showNames ? <><EyeOff size={16} /> Verberg namen</> : <><Eye size={16} /> Toon namen</>}
           </Button>
           <div className="flex items-center gap-3">
+            <Button size="lg" variant="ghost" onClick={() => setReviewing(true)} className="text-gray-300 border border-gray-600 hover:bg-gray-800">
+              <Eye size={18} /> Bekijk vraag opnieuw
+            </Button>
             <Button size="lg" variant="secondary" onClick={nextQuestion}>
               <ChevronRight size={18} /> Volgende vraag
             </Button>
@@ -663,11 +685,11 @@ export default function HostView() {
     <div className="min-h-screen bg-gray-900 text-white flex flex-col">
       <div className="flex items-center justify-between px-6 py-3 bg-black/30">
         <div className="flex items-center gap-3">
-          <span className="text-sm text-gray-400">Vraag {(session.current_question_index ?? 0) + 1} / {quiz.questions.length}</span>
+          <span className="text-sm text-gray-400">Vraag {(session.current_question_index ?? 0) + 1} / {quiz.questions.length}{reviewing ? ' — Herbekijken' : ''}</span>
           <span className="text-xs bg-yellow-400/20 text-yellow-300 border border-yellow-400/40 px-2 py-0.5 rounded-full font-bold tracking-wider">PIN {session.pin_code}</span>
         </div>
         <div className="flex items-center gap-3">
-          {timeLeft > 0 && (
+          {!reviewing && timeLeft > 0 && (
             <span className={`flex items-center gap-1 font-bold text-lg ${timeLeft <= 5 ? 'text-red-400 animate-pulse' : 'text-yellow-400'}`}>
               <Timer size={18} /> {timeLeft}
             </span>
@@ -707,9 +729,15 @@ export default function HostView() {
       </div>
 
       <div className="px-6 py-4 flex justify-center">
-        <Button variant="secondary" size="lg" onClick={goToResults}>
-          Toon resultaten <ChevronRight size={20} />
-        </Button>
+        {reviewing ? (
+          <Button variant="secondary" size="lg" onClick={() => setReviewing(false)}>
+            <ChevronRight size={20} className="rotate-180" /> Terug naar resultaten
+          </Button>
+        ) : (
+          <Button variant="secondary" size="lg" onClick={goToResults}>
+            Toon resultaten <ChevronRight size={20} />
+          </Button>
+        )}
       </div>
     </div>
   )
