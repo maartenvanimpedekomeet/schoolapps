@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leesteksten maken</title>
+<style>
+  :root { --bg:#f6f7fb; --fg:#1f2430; --muted:#667085; --border:#d9dce5; --accent:#3b5bdb; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--fg); }
+  main { max-width: 860px; margin: 0 auto; padding: 28px 16px 60px; }
+  h1 { margin: 0 0 4px; } p.sub { margin: 0 0 22px; color: var(--muted); }
+  .panel { background:#fff; border:1px solid var(--border); border-radius:12px; padding:18px; margin-bottom:18px; }
+  label { display:block; font-weight:600; margin: 0 0 4px; font-size:.92rem; }
+  input[type=text], input[type=number], input[type=password], select, textarea { width:100%; padding:9px 10px; border:1px solid var(--border); border-radius:8px; font:inherit; background:#fff; }
+  .row { display:grid; grid-template-columns: repeat(auto-fit,minmax(170px,1fr)); gap:14px; margin-bottom:14px; }
+  .levels { display:grid; grid-template-columns: repeat(auto-fill,minmax(150px,1fr)); gap:8px; margin-top:6px; }
+  .lvl { display:flex; gap:8px; align-items:center; border:1px solid var(--border); border-radius:8px; padding:7px 10px; cursor:pointer; font-weight:500; }
+  .lvl:has(input:checked) { border-color:var(--accent); background:#eef2ff; }
+  .lvl small { color:var(--muted); font-weight:400; }
+  .links { font-size:.85rem; margin:6px 0 0; } .links a { color:var(--accent); cursor:pointer; margin-right:12px; }
+  button { font:inherit; border:0; border-radius:8px; padding:10px 16px; cursor:pointer; background:var(--accent); color:#fff; font-weight:600; }
+  button.sec { background:#fff; color:var(--accent); border:1px solid var(--accent); padding:7px 12px; }
+  button:disabled { opacity:.5; cursor:wait; }
+  .card h2 { margin:0 0 2px; font-size:1.05rem; } .card .meta { color:var(--muted); font-size:.85rem; margin-bottom:10px; }
+  .card input.titel { font-weight:700; margin-bottom:8px; } .card textarea { min-height:190px; line-height:1.5; }
+  .actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; align-items:center; }
+  .err { color:#b42318; } .hint { color:var(--muted); font-size:.85rem; }
+  #toolbar { display:flex; gap:8px; align-items:center; margin-bottom:12px; flex-wrap:wrap; }
+</style>
+</head>
+<body>
+<main>
+  <h1>📖 Leesteksten maken</h1>
+  <p class="sub">Kies onderwerp, leesniveaus en leeftijd. Je krijgt per niveau een tekst die je als Word of PDF kan downloaden voor Reading Progress in Teams.</p>
+
+  <form id="form" class="panel">
+    <div class="row">
+      <div style="grid-column: 1 / -1"><label for="onderwerp">Onderwerp</label>
+        <input type="text" id="onderwerp" required placeholder="bv. De waterkringloop, vleermuizen, een dag in de middeleeuwen"></div>
+      <div><label for="leeftijd">Leeftijd leerlingen</label><input type="number" id="leeftijd" min="5" max="18" value="9"></div>
+      <div><label for="soort">Soort tekst</label>
+        <select id="soort"><option value="informatief">Informatieve tekst</option><option value="verhaal">Verhaal</option><option value="">Maakt niet uit</option></select></div>
+      <div><label for="woorden">Aantal woorden (ongeveer)</label><input type="number" id="woorden" min="30" max="600" step="10" value="150"></div>
+    </div>
+    <label>Leesniveaus (AVI)</label>
+    <div class="levels" id="levels"></div>
+    <p class="links"><a id="selAll">Alles aanvinken</a><a id="selNone">Niets aanvinken</a></p>
+    <div style="margin:14px 0"><label for="extra">Extra wensen (optioneel)</label>
+      <input type="text" id="extra" placeholder="bv. met een vraag op het einde, gebruik de woorden 'verdampen' en 'condenseren'"></div>
+    <div id="codeRow" style="margin-bottom:14px; display:none"><label for="code">Toegangscode</label><input type="password" id="code" autocomplete="off"></div>
+    <button type="submit" id="go">Teksten maken</button>
+    <span id="status" class="hint"></span>
+  </form>
+
+  <div id="toolbar" style="display:none">
+    <strong>Downloaden:</strong>
+    <button class="sec" id="allDocx">Alles als Word</button>
+    <button class="sec" id="allPdf">Alles als PDF</button>
+    <span class="hint">Elke tekst wordt een apart bestand.</span>
+  </div>
+  <div id="results"></div>
+  <p class="hint">Teksten worden door AI gemaakt en volgen een AVI-niveau slechts bij benadering. Lees ze altijd na en pas ze gerust aan in het tekstvak voor je downloadt.</p>
+</main>
+
+<script src="avi.js"></script>
+<script src="vendor/docx.min.js"></script>
+<script src="vendor/jspdf.min.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const levelsEl = $("levels");
+AVI_NIVEAUS.forEach((n) => {
+  const l = document.createElement("label"); l.className = "lvl";
+  l.innerHTML = `<input type="checkbox" value="${n.code}"> <span>${n.code} <small>${n.leeftijd}</small></span>`;
+  levelsEl.appendChild(l);
+});
+const boxes = () => [...levelsEl.querySelectorAll("input")];
+$("selAll").onclick = () => boxes().forEach((b) => (b.checked = true));
+$("selNone").onclick = () => boxes().forEach((b) => (b.checked = false));
+$("code").value = localStorage.getItem("leesteksten-code") || "";
+
+const teksten = []; // { niveau, kaart }
+
+function bestandsnaam(onderwerp, niveau, ext) {
+  const s = onderwerp.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-zA-Z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "tekst";
+  return `${s}-${niveau}.${ext}`;
+}
+function alineas(t) { return t.split(/\n\s*\n/).map((a) => a.replace(/\s*\n\s*/g, " ").trim()).filter(Boolean); }
+function download(blob, naam) {
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = naam;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+
+// Het document bevat bewust alleen titel en tekst, zodat Reading Progress niets extra's inleest.
+async function maakDocx(titel, tekst) {
+  const { Document, Packer, Paragraph, TextRun } = docx;
+  const doc = new Document({
+    styles: { default: { document: { run: { font: "Arial", size: 28 } } } },
+    sections: [{ children: [
+      new Paragraph({ spacing: { after: 280 }, children: [new TextRun({ text: titel, bold: true, size: 36 })] }),
+      ...alineas(tekst).map((a) => new Paragraph({ spacing: { after: 200, line: 360 }, children: [new TextRun(a)] })),
+    ] }],
+  });
+  return Packer.toBlob(doc);
+}
+function maakPdf(titel, tekst) {
+  const pdf = new jspdf.jsPDF({ unit: "mm", format: "a4" });
+  const m = 22, w = 210 - 2 * m, h = 297;
+  let y = m;
+  pdf.setFont("helvetica", "bold"); pdf.setFontSize(20);
+  pdf.splitTextToSize(titel, w).forEach((r) => { pdf.text(r, m, y); y += 9; });
+  y += 4; pdf.setFont("helvetica", "normal"); pdf.setFontSize(14);
+  for (const a of alineas(tekst)) {
+    for (const r of pdf.splitTextToSize(a, w)) {
+      if (y > h - m) { pdf.addPage(); y = m; }
+      pdf.text(r, m, y); y += 7.5;
+    }
+    y += 4;
+  }
+  return pdf.output("blob");
+}
+async function exporteer(k, formaat) {
+  const titel = k.querySelector(".titel").value.trim() || "Tekst", tekst = k.querySelector("textarea").value.trim();
+  const blob = formaat === "docx" ? await maakDocx(titel, tekst) : maakPdf(titel, tekst);
+  download(blob, bestandsnaam($("onderwerp").value, k.dataset.niveau, formaat));
+}
+function telWoorden(k) { const n = (k.querySelector("textarea").value.match(/\S+/g) || []).length; k.querySelector(".count").textContent = `${n} woorden`; }
+
+function maakKaart(niveau) {
+  const n = AVI_NIVEAUS.find((x) => x.code === niveau);
+  const k = document.createElement("div"); k.className = "panel card"; k.dataset.niveau = niveau;
+  k.innerHTML = `<h2>AVI ${n.code}</h2><div class="meta">${n.leeftijd} · <span class="count"></span></div><div class="body hint">Bezig met schrijven…</div>`;
+  return k;
+}
+function vulKaart(k, r) {
+  k.querySelector(".body").outerHTML = `<div class="body"><input type="text" class="titel"><textarea></textarea>
+    <div class="actions"><button class="sec" data-f="docx">Word downloaden</button><button class="sec" data-f="pdf">PDF downloaden</button></div></div>`;
+  k.querySelector(".titel").value = r.titel; k.querySelector("textarea").value = r.tekst;
+  k.querySelector("textarea").addEventListener("input", () => telWoorden(k));
+  k.querySelectorAll("[data-f]").forEach((b) => (b.onclick = () => exporteer(k, b.dataset.f)));
+  telWoorden(k);
+}
+function foutKaart(k, msg, opnieuw) {
+  k.querySelector(".body").outerHTML = `<div class="body"><span class="err">${msg}</span><div class="actions"><button class="sec">Opnieuw proberen</button></div></div>`;
+  k.querySelector("button").onclick = opnieuw;
+}
+
+async function genereer(k, p) {
+  k.querySelector(".body").outerHTML = `<div class="body hint">Bezig met schrijven…</div>`;
+  try {
+    const res = await fetch("api/generate", { method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ ...p, niveau: k.dataset.niveau, toegangscode: $("code").value }) });
+    const data = await res.json().catch(() => ({ fout: "Onverwacht antwoord van de server." }));
+    if (res.status === 401) { $("codeRow").style.display = "block"; }
+    if (!res.ok) throw new Error(data.fout || "Er ging iets mis.");
+    localStorage.setItem("leesteksten-code", $("code").value);
+    vulKaart(k, data);
+  } catch (e) { foutKaart(k, e.message, () => genereer(k, p)); }
+}
+
+$("form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const gekozen = boxes().filter((b) => b.checked).map((b) => b.value);
+  if (!gekozen.length) { $("status").textContent = "Vink minstens één leesniveau aan."; return; }
+  $("status").textContent = "";
+  const p = { onderwerp: $("onderwerp").value, leeftijd: $("leeftijd").value, woorden: $("woorden").value, soort: $("soort").value, extra: $("extra").value };
+  $("results").innerHTML = ""; $("toolbar").style.display = "flex"; $("go").disabled = true;
+  const kaarten = gekozen.map((n) => { const k = maakKaart(n); $("results").appendChild(k); return k; });
+  await Promise.all(kaarten.map((k) => genereer(k, p)));
+  $("go").disabled = false;
+});
+
+async function alles(formaat) {
+  for (const k of $("results").querySelectorAll(".card")) if (k.querySelector("textarea")) { await exporteer(k, formaat); await new Promise((r) => setTimeout(r, 400)); }
+}
+$("allDocx").onclick = () => alles("docx");
+$("allPdf").onclick = () => alles("pdf");
+</script>
+</body>
+</html>
