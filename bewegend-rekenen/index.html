@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Bewegend rekenen</title>
+<style>
+  :root{
+    --bg:#eaf3fb; --ink:#14233a; --muted:#6b7a90; --line:#14233a;
+    --green:#1c9a55; --green-dark:#12713d; --red:#d6342a; --red-dark:#9c2019;
+    --accent:#1f6fd6; --accent-dark:#0f4c99;
+  }
+  *{box-sizing:border-box; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; -webkit-tap-highlight-color:transparent;}
+  html,body{height:100%; margin:0;}
+  body{font-family:'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif; background:var(--bg); color:var(--ink); overflow:hidden; touch-action:none;}
+  button{font-family:inherit; color:inherit;}
+  .hidden{display:none !important;}
+
+  /* ===== Menu (leerkracht) ===== */
+  #menu{position:fixed; inset:0; overflow-y:auto; padding:24px 20px 40px; touch-action:pan-y;}
+  .wrap{max-width:1100px; margin:0 auto;}
+  h1{margin:0 0 4px; font-size:34px;}
+  .sub{margin:0 0 18px; color:var(--muted); font-size:17px;}
+  .last{background:#fff; border:3px solid var(--line); border-radius:14px; padding:10px 16px; margin-bottom:18px; font-size:18px; font-weight:700;}
+  .settings{display:flex; flex-wrap:wrap; gap:14px 28px; background:#fff; border:3px solid var(--line); border-radius:14px; padding:14px 16px; margin-bottom:22px;}
+  .setting{display:flex; flex-direction:column; gap:6px;}
+  .setting label{font-size:14px; font-weight:800; text-transform:uppercase; letter-spacing:.04em; color:var(--muted);}
+  .seg{display:flex; border:3px solid var(--line); border-radius:12px; overflow:hidden;}
+  .seg button{padding:12px 16px; font-size:18px; font-weight:700; border:none; border-right:3px solid var(--line); background:#f4f6f9; cursor:pointer; min-width:56px;}
+  .seg button:last-child{border-right:none;}
+  .seg button.active{background:var(--accent); color:#fff;}
+  .group{margin-bottom:22px;}
+  .group h2{margin:0 0 4px; font-size:22px;}
+  .group p{margin:0 0 10px; color:var(--muted); font-size:15px;}
+  .levels{display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:10px;}
+  .level{padding:16px 14px; text-align:left; border:3px solid var(--line); border-radius:14px; background:#fff; font-size:19px; font-weight:700; cursor:pointer; min-height:72px; line-height:1.25;}
+  .level small{display:block; margin-top:4px; font-weight:600; color:var(--muted); font-size:15px;}
+  .level:active{transform:scale(.97); background:#e6f0fd;}
+
+  /* ===== Spel ===== */
+  #game{position:fixed; inset:0; display:flex; flex-direction:column;}
+  .topbar{display:flex; align-items:center; gap:12px; padding:8px 14px; background:#fff; border-bottom:3px solid var(--line); flex-shrink:0;}
+  .lvlname{flex:1; font-size:19px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .score{display:flex; align-items:center; gap:8px; padding:6px 16px; border-radius:14px; border:3px solid; font-size:30px; font-weight:900; min-width:96px; justify-content:center; transition:transform .15s;}
+  .score.ok{color:var(--green-dark); border-color:var(--green); background:#e7f7ee;}
+  .score.bad{color:var(--red-dark); border-color:var(--red); background:#fdecea;}
+  .score.bump{transform:scale(1.25);}
+  .ibtn{position:relative; width:56px; height:56px; border-radius:14px; border:3px solid var(--line); background:#f4f6f9; font-size:26px; display:flex; align-items:center; justify-content:center; cursor:pointer; overflow:hidden; flex-shrink:0;}
+  .ibtn.on{background:var(--accent); color:#fff; border-color:var(--accent-dark);}
+  .ibtn .fill{position:absolute; left:0; bottom:0; width:100%; height:0; background:rgba(31,111,214,.45);}
+  .ibtn.holding .fill{animation:hold 0.9s linear forwards;}
+  @keyframes hold{to{height:100%;}}
+  #field{flex:1; position:relative; overflow:hidden; touch-action:none; background:radial-gradient(circle at 30% 20%, #f7fbff 0%, #dcebf8 100%);}
+  #question{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; text-align:center; font-weight:900; color:#1d3557; font-size:clamp(70px, 19vmin, 280px); letter-spacing:.02em; pointer-events:none; padding:0 20px; line-height:1.1;}
+  #question.done{color:var(--green-dark);}
+  .ball{position:absolute; left:0; top:0; border-radius:50%; display:flex; align-items:center; justify-content:center; color:#fff; font-weight:900; text-shadow:0 2px 3px rgba(0,0,0,.35); box-shadow:inset -8px -10px 18px rgba(0,0,0,.22), inset 6px 6px 14px rgba(255,255,255,.35), 0 6px 12px rgba(0,0,0,.25); cursor:pointer; will-change:transform; touch-action:none;}
+  .ball .inner{display:flex; align-items:center; justify-content:center; width:100%; height:100%; border-radius:50%;}
+  .ball.pop .inner{animation:pop .38s ease-out forwards; background:var(--red);}
+  .ball.fade .inner{animation:fade .5s ease-in forwards;}
+  .ball.win .inner{animation:win .8s ease-out forwards; background:var(--green);}
+  @keyframes pop{0%{transform:scale(1);opacity:1} 30%{transform:scale(1.25) rotate(8deg);opacity:1} 100%{transform:scale(0);opacity:0}}
+  @keyframes fade{to{transform:scale(.4);opacity:0}}
+  @keyframes win{0%{transform:scale(1)} 40%{transform:scale(1.45)} 100%{transform:scale(1.2)}}
+  #paused{position:absolute; inset:0; background:rgba(20,35,58,.55); color:#fff; display:flex; align-items:center; justify-content:center; font-size:64px; font-weight:900; z-index:10;}
+</style>
+</head>
+<body>
+
+<!-- ===== MENU ===== -->
+<div id="menu">
+  <div class="wrap">
+    <h1>🎈 Bewegend rekenen</h1>
+    <p class="sub">Kies het niveau. De leerlingen tikken op de bal met het juiste antwoord.</p>
+    <div id="last" class="last hidden"></div>
+
+    <div class="settings">
+      <div class="setting"><label>Aantal ballen</label><div class="seg" id="setCount"></div></div>
+      <div class="setting"><label>Snelheid</label><div class="seg" id="setSpeed"></div></div>
+      <div class="setting"><label>Geluid</label><div class="seg" id="setSound"></div></div>
+    </div>
+
+    <div id="groups"></div>
+  </div>
+</div>
+
+<!-- ===== SPEL ===== -->
+<div id="game" class="hidden">
+  <div class="topbar">
+    <button class="ibtn" id="btnMenu" title="Houd ingedrukt om naar het menu te gaan"><span class="fill"></span>⌂</button>
+    <div class="lvlname" id="lvlName"></div>
+    <div class="score ok">✓ <span id="okN">0</span></div>
+    <div class="score bad">✗ <span id="badN">0</span></div>
+    <button class="ibtn" id="btnPause" title="Pauze">⏸</button>
+  </div>
+  <div id="field">
+    <div id="question"></div>
+    <div id="paused" class="hidden">⏸ Pauze</div>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+/* ================= Hulpfuncties ================= */
+const r = (a,b)=> a + Math.floor(Math.random()*(b-a+1));          // geheel getal a..b
+const pick = arr => arr[Math.floor(Math.random()*arr.length)];
+const shuffle = arr => { for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [arr[i],arr[j]]=[arr[j],arr[i]];} return arr; };
+const tens = n => Math.floor(n/10), units = n => n%10;
+
+/* ================= Niveaus =================
+   Opbouw volgt de stappen van de leerlijn getallenkennis en bewerkingen:
+   splitsen/optellen/aftrekken tot 10, tot 20 (zonder en met brug), tot 100,
+   tafels (2-5-10, 3-4, 6-9) en deeltafels, tot 1000, vermenigvuldigen/delen met grotere getallen.
+   Elke generator geeft: { text, answer, max, alt }
+     text   = de oefening zoals ze op de achtergrond verschijnt
+     answer = juiste antwoord
+     max    = grootste getal dat als afleider mag voorkomen
+     alt    = typische foute antwoorden (bv. plus i.p.v. min)                     */
+
+function plus(a,b,max){ return {text:`${a} + ${b} = ?`, answer:a+b, max, alt:[Math.abs(a-b)]}; }
+function min(a,b,max){  return {text:`${a} − ${b} = ?`, answer:a-b, max, alt:[a+b]}; }
+function aanvul(a,doel){ return {text:`${a} + ? = ${doel}`, answer:doel-a, max:doel, alt:[a, doel+0]}; }
+function mal(a,b,max){  return {text:`${a} × ${b} = ?`, answer:a*b, max, alt:[a+b]}; }
+function deel(a,b,max){ return {text:`${a} ÷ ${b} = ?`, answer:a/b, max, alt:[a-b]}; }
+function either(...fs){ return () => pick(fs)(); }
+
+// ---- tot 10
+const tot10_plus = () => { const a=r(0,10), b=r(0,10-a); return plus(a,b,10); };
+const tot10_min  = () => { const a=r(1,10), b=r(0,a);    return min(a,b,10); };
+const splits10   = () => { const a=r(0,10); return aanvul(a,10); };
+
+// ---- tot 20
+const nextTen = a => (Math.floor(a/10)+1)*10;
+const plus20_zb = () => { const a=r(1,19), b=r(1,nextTen(a)-a); return plus(a,b,20); };
+const min20_zb  = () => { const a=r(2,20), lower=Math.floor((a-1)/10)*10, b=r(1,a-lower); return min(a,b,20); };
+const plus20_mb = () => { const a=r(2,9),  b=r(11-a,9);  return plus(a,b,20); };
+const min20_mb  = () => { const a=r(11,18), u=a-10, b=r(u+1,9); return min(a,b,20); };
+const aanvul20  = () => { const a=r(10,19); return aanvul(a,20); };
+
+// ---- tot 100
+const tien_tallen = () => { const a=10*r(1,9), b=10*r(1,10-a/10); return Math.random()<.5 ? plus(a,b,100) : min(a+b,b,100); };
+const TEpE_zb = () => { let a; do{ a=r(11,98);}while(units(a)===9); const b=r(1,9-units(a)); return plus(a,b,100); };
+const TEmE_zb = () => { let a; do{ a=r(11,99);}while(units(a)===0); const b=r(1,units(a)); return min(a,b,100); };
+const TEpE_mb = () => { let a,b; do{ a=r(11,95); b=r(1,9);}while(units(a)+b<10 || a+b>100); return plus(a,b,100); };
+const TEmE_mb = () => { let a,b; do{ a=r(11,99); b=r(1,9);}while(units(a)>=b); return min(a,b,100); };
+const TEpT    = () => { const a=r(11,89), b=10*r(1,Math.floor((100-a)/10)); return plus(a,b,100); };
+const TEmT    = () => { const a=r(21,99), b=10*r(1,Math.floor(a/10)); return min(a,b,100); };
+const TEpTE_zb = () => { let a,b; do{ a=r(11,89); b=r(11,89);}while(units(a)+units(b)>9 || a+b>100); return plus(a,b,100); };
+const TEmTE_zb = () => { let a,b; do{ a=r(21,99); b=r(11,a-1);}while(units(b)>units(a)); return min(a,b,100); };
+const TEpTE_mb = () => { let a,b; do{ a=r(11,89); b=r(11,89);}while(units(a)+units(b)<10 || a+b>100); return plus(a,b,100); };
+const TEmTE_mb = () => { let a,b; do{ a=r(21,99); b=r(11,a-1);}while(units(b)<=units(a)); return min(a,b,100); };
+
+// ---- tafels
+function tafel(tabs, mode){ // mode: 'mal' | 'deel' | 'mix'
+  return () => {
+    const t = pick(tabs), k = r(1,10);
+    const m = mode==='mix' ? pick(['mal','deel']) : mode;
+    if(m==='mal') return Math.random()<.5 ? mal(t,k,100) : mal(k,t,100);
+    return deel(t*k,t,10);
+  };
+}
+
+// ---- tot 1000
+const H_T_tallen = () => { // honderdtallen en tientallen: 300 + 400, 760 - 40 ...
+  if(Math.random()<.5){ const a=100*r(1,9), b=100*r(1,10-a/100); return Math.random()<.5 ? plus(a,b,1000) : min(a+b,b,1000); }
+  const a=10*r(11,89), b=10*r(1,Math.floor((1000-a)/10)); return Math.random()<.5 ? plus(a,b,1000) : min(a+b,b,1000);
+};
+const HTEpH_T = () => { const a=r(101,899), b = Math.random()<.5 ? 100*r(1,Math.floor((1000-a)/100)) : 10*r(1,9); return plus(a,b,1000); };
+const HTEmH_T = () => { const a=r(201,999), b = Math.random()<.5 ? 100*r(1,Math.floor(a/100)) : 10*r(1,9); return min(a,b,1000); };
+const HTEpHTE = () => { let a,b; do{ a=r(101,899); b=r(101,899);}while(a+b>1000); return plus(a,b,1000); };
+const HTEmHTE = () => { let a,b; do{ a=r(201,999); b=r(101,a-1);}while(b>=a); return min(a,b,1000); };
+
+// ---- verder
+const tientalMal  = () => { const a=10*r(2,9), b=r(2,9); return mal(a,b,Math.max(100,a*b+50)); };
+const TEmalE      = () => { const a=r(11,30), b=r(2,5); return mal(a,b,a*b+40); };
+const TEdeelE     = () => { const b=r(2,9), q=r(2,Math.floor(99/b)), a=b*q; return deel(a,b,Math.max(30,q+20)); };
+
+const GROUPS = [
+  { title:'Tot 10', note:'Getalbeeld en bewerkingen tot 10', levels:[
+    { id:'t10p',  name:'Optellen tot 10',            sub:'3 + 4 = ?',   gen:tot10_plus },
+    { id:'t10m',  name:'Aftrekken tot 10',           sub:'9 − 5 = ?',   gen:tot10_min },
+    { id:'t10x',  name:'Optellen en aftrekken tot 10', sub:'mix',       gen:either(tot10_plus,tot10_min) },
+    { id:'t10s',  name:'Splitsen en aanvullen tot 10', sub:'7 + ? = 10', gen:splits10 },
+  ]},
+  { title:'Tot 20', note:'Eerst zonder, dan met brug over het tiental', levels:[
+    { id:'t20pz', name:'Optellen tot 20 zonder brug',  sub:'12 + 5 = ?', gen:plus20_zb },
+    { id:'t20mz', name:'Aftrekken tot 20 zonder brug', sub:'17 − 4 = ?', gen:min20_zb },
+    { id:'t20pb', name:'Optellen tot 20 met brug',     sub:'8 + 5 = ?',  gen:plus20_mb },
+    { id:'t20mb', name:'Aftrekken tot 20 met brug',    sub:'13 − 6 = ?', gen:min20_mb },
+    { id:'t20x',  name:'Alles tot 20 (mix)',           sub:'met en zonder brug', gen:either(plus20_zb,min20_zb,plus20_mb,min20_mb) },
+    { id:'t20a',  name:'Aanvullen tot 20',             sub:'14 + ? = 20', gen:aanvul20 },
+  ]},
+  { title:'Tot 100', note:'Van tientallen naar TE ± TE', levels:[
+    { id:'t100t',   name:'Hele tientallen',            sub:'30 + 40, 80 − 50', gen:tien_tallen },
+    { id:'t100ez',  name:'TE ± E zonder brug',         sub:'34 + 5, 47 − 6',   gen:either(TEpE_zb,TEmE_zb) },
+    { id:'t100eb',  name:'TE ± E met brug',            sub:'38 + 7, 42 − 5',   gen:either(TEpE_mb,TEmE_mb) },
+    { id:'t100t2',  name:'TE ± T',                     sub:'34 + 20, 67 − 30', gen:either(TEpT,TEmT) },
+    { id:'t100tz',  name:'TE ± TE zonder brug',        sub:'24 + 35, 68 − 43', gen:either(TEpTE_zb,TEmTE_zb) },
+    { id:'t100tb',  name:'TE ± TE met brug',           sub:'38 + 27, 63 − 28', gen:either(TEpTE_mb,TEmTE_mb) },
+  ]},
+  { title:'Tafels', note:'Maal- en deeltafels', levels:[
+    { id:'tf2510',  name:'Tafels van 2, 5 en 10',      sub:'5 × 7 = ?',   gen:tafel([2,5,10],'mal') },
+    { id:'tf34',    name:'Tafels van 3 en 4',          sub:'4 × 6 = ?',   gen:tafel([3,4],'mal') },
+    { id:'tf6789',  name:'Tafels van 6, 7, 8 en 9',    sub:'7 × 8 = ?',   gen:tafel([6,7,8,9],'mal') },
+    { id:'tfall',   name:'Alle tafels',                sub:'× tot en met 10', gen:tafel([2,3,4,5,6,7,8,9,10],'mal') },
+    { id:'dtf',     name:'Deeltafels',                 sub:'42 ÷ 6 = ?',  gen:tafel([2,3,4,5,6,7,8,9,10],'deel') },
+    { id:'tfmix',   name:'Maal- en deeltafels (mix)',  sub:'× en ÷',      gen:tafel([2,3,4,5,6,7,8,9,10],'mix') },
+  ]},
+  { title:'Tot 1000', note:'Hele honderdtallen en tientallen tot HTE ± HTE', levels:[
+    { id:'t1000a',  name:'Honderdtallen en tientallen', sub:'300 + 400, 540 − 40', gen:H_T_tallen },
+    { id:'t1000b',  name:'HTE ± H of T',               sub:'347 + 200, 582 − 30',  gen:either(HTEpH_T,HTEmH_T) },
+    { id:'t1000c',  name:'HTE ± HTE',                  sub:'345 + 218, 764 − 321', gen:either(HTEpHTE,HTEmHTE) },
+  ]},
+  { title:'Vermenigvuldigen en delen met grotere getallen', note:'Uitbreiding voor wie klaar is', levels:[
+    { id:'v1',      name:'Tientallen × E',             sub:'30 × 4 = ?',  gen:tientalMal },
+    { id:'v2',      name:'TE × E',                     sub:'23 × 4 = ?',  gen:TEmalE },
+    { id:'v3',      name:'TE ÷ E',                     sub:'84 ÷ 4 = ?',  gen:TEdeelE },
+  ]},
+];
+const LEVELS = {};
+window.__levels = LEVELS; // handig om de generatoren te testen
+GROUPS.forEach(g => g.levels.forEach(l => { l.group = g.title; LEVELS[l.id] = l; }));
+
+/* ================= Instellingen ================= */
+const store = {
+  get(k,d){ try{ const v = localStorage.getItem('bewegendrekenen.'+k); return v===null?d:JSON.parse(v); }catch(e){ return d; } },
+  set(k,v){ try{ localStorage.setItem('bewegendrekenen.'+k, JSON.stringify(v)); }catch(e){} }
+};
+const settings = { count: store.get('count',6), speed: store.get('speed',1), sound: store.get('sound',true) };
+
+const $ = id => document.getElementById(id);
+function buildSeg(el, options, current, onPick){
+  el.innerHTML = '';
+  options.forEach(([val,label]) => {
+    const b = document.createElement('button');
+    b.textContent = label; if(val===current) b.classList.add('active');
+    b.addEventListener('click', () => { onPick(val); [...el.children].forEach(c=>c.classList.remove('active')); b.classList.add('active'); });
+    el.appendChild(b);
+  });
+}
+buildSeg($('setCount'), [[4,'4'],[6,'6'],[8,'8'],[10,'10']], settings.count, v=>{settings.count=v; store.set('count',v);});
+buildSeg($('setSpeed'), [[0.5,'🐢 Traag'],[1,'Gemiddeld'],[1.8,'🚀 Snel']], settings.speed, v=>{settings.speed=v; store.set('speed',v);});
+buildSeg($('setSound'), [[true,'🔊 Aan'],[false,'🔇 Uit']], settings.sound, v=>{settings.sound=v; store.set('sound',v);});
+
+// niveaus in het menu
+const groupsEl = $('groups');
+GROUPS.forEach(g => {
+  const d = document.createElement('div'); d.className='group';
+  d.innerHTML = `<h2>${g.title}</h2><p>${g.note}</p>`;
+  const grid = document.createElement('div'); grid.className='levels';
+  g.levels.forEach(l => {
+    const b = document.createElement('button'); b.className='level';
+    b.innerHTML = `${l.name}<small>${l.sub}</small>`;
+    b.addEventListener('click', () => startGame(l.id));
+    grid.appendChild(b);
+  });
+  d.appendChild(grid); groupsEl.appendChild(d);
+});
+
+/* ================= Geluid ================= */
+let actx = null;
+function tone(freq, dur, type, vol, when){
+  if(!settings.sound) return;
+  try{
+    actx = actx || new (window.AudioContext||window.webkitAudioContext)();
+    if(actx.state==='suspended') actx.resume();
+    const t0 = actx.currentTime + (when||0);
+    const o = actx.createOscillator(), g = actx.createGain();
+    o.type = type||'sine'; o.frequency.setValueAtTime(freq,t0);
+    g.gain.setValueAtTime(vol||.2,t0); g.gain.exponentialRampToValueAtTime(.001,t0+dur);
+    o.connect(g); g.connect(actx.destination); o.start(t0); o.stop(t0+dur);
+  }catch(e){}
+}
+const soundOk  = () => { tone(660,.15,'sine',.25,0); tone(880,.2,'sine',.25,.12); tone(1175,.3,'sine',.2,.25); };
+const soundBad = () => { tone(200,.22,'sawtooth',.18,0); tone(150,.28,'sawtooth',.18,.1); };
+
+/* ================= Spel ================= */
+const field = $('field'), questionEl = $('question');
+const COLORS = ['#e8453c','#2f80ed','#27ae60','#f2994a','#9b51e0','#e0457b','#0e9aa7','#c9a400'];
+let G = null;           // spelstatus
+let rafId = 0, lastT = 0;
+
+function startGame(levelId){
+  const lvl = LEVELS[levelId];
+  G = { lvl, ok:0, bad:0, q:null, prevText:'', balls:[], locked:false, paused:false };
+  $('menu').classList.add('hidden'); $('game').classList.remove('hidden');
+  $('lvlName').textContent = `${lvl.group}: ${lvl.name}`;
+  $('okN').textContent = 0; $('badN').textContent = 0;
+  $('paused').classList.add('hidden'); $('btnPause').classList.remove('on'); $('btnPause').textContent='⏸';
+  // eerste keer geluid ontgrendelen (gebruikersgebaar)
+  if(settings.sound){ tone(1,.01,'sine',.0001); }
+  requestAnimationFrame(() => { nextQuestion(); lastT = performance.now(); cancelAnimationFrame(rafId); rafId = requestAnimationFrame(loop); });
+}
+
+function newQuestion(){
+  let q, tries = 0;
+  do { q = G.lvl.gen(); tries++; } while(q.text === G.prevText && tries < 12);
+  G.prevText = q.text; return q;
+}
+
+function makeChoices(q, n){
+  const a = q.answer, max = q.max, set = new Set();
+  const near = [a+1,a-1,a+2,a-2,a+10,a-10,a+5,a-5,a+100,a-100, ...(q.alt||[])];
+  if(a>=10 && a<100){ const s = units(a)*10 + tens(a); near.push(s); }
+  if(a>=100 && a<1000){ const d=String(a); near.push(+(d[1]+d[0]+d[2]), +(d[0]+d[2]+d[1])); }
+  shuffle(near).forEach(v => { if(v>=0 && v<=max && v!==a && Number.isInteger(v)) set.add(v); });
+  // niet teveel "bijna-dezelfde" afleiders: minstens de helft komt uit de nabije kandidaten (als die er zijn)
+  const nearArr = [...set];
+  const pool = []; for(let v=0; v<=max; v++) if(v!==a) pool.push(v);
+  const want = Math.min(n-1, pool.length);
+  const chosen = nearArr.slice(0, Math.ceil(want/2));
+  shuffle(pool).forEach(v => { if(chosen.length<want && !chosen.includes(v)) chosen.push(v); });
+  nearArr.slice(Math.ceil(want/2)).forEach(v => { if(chosen.length<want && !chosen.includes(v)) chosen.push(v); });
+  return shuffle([a, ...chosen]);
+}
+
+function ballSize(){ const m = Math.min(field.clientWidth, field.clientHeight); return Math.max(88, Math.min(180, m*0.19)); }
+
+function nextQuestion(){
+  field.querySelectorAll('.ball').forEach(b => b.remove());
+  G.balls = []; G.locked = false;
+  G.q = newQuestion();
+  questionEl.textContent = G.q.text; questionEl.classList.remove('done');
+  const vals = makeChoices(G.q, settings.count);
+  const size = ballSize(), W = field.clientWidth, H = field.clientHeight;
+  const base = 130 * settings.speed * Math.min(1.4, Math.max(.6, Math.min(W,H)/700));
+  vals.forEach((v,i) => {
+    const el = document.createElement('div'); el.className='ball';
+    el.style.width = el.style.height = size+'px';
+    el.style.background = COLORS[i % COLORS.length];
+    const digits = String(v).length;
+    el.style.fontSize = (size * (digits>=4 ? .34 : digits===3 ? .42 : .52)) + 'px';
+    el.innerHTML = `<div class="inner">${v}</div>`;
+    const ang = Math.random()*Math.PI*2, sp = base*(0.7+Math.random()*0.7);
+    const b = { el, v, size, alive:true, correct: v===G.q.answer,
+      x: Math.random()*Math.max(1,W-size), y: Math.random()*Math.max(1,H-size),
+      vx: Math.cos(ang)*sp, vy: Math.sin(ang)*sp };
+    // zorg dat een bal nooit bijna stilstaat in één richting
+    if(Math.abs(b.vx) < base*.25) b.vx = (b.vx<0?-1:1)*base*.4;
+    if(Math.abs(b.vy) < base*.25) b.vy = (b.vy<0?-1:1)*base*.4;
+    el.addEventListener('pointerdown', ev => { ev.preventDefault(); hit(b); });
+    field.appendChild(el); G.balls.push(b); place(b);
+  });
+}
+
+function place(b){ b.el.style.transform = `translate(${b.x}px,${b.y}px)`; }
+
+function loop(t){
+  rafId = requestAnimationFrame(loop);
+  const dt = Math.min(.05, (t-lastT)/1000); lastT = t;
+  if(!G || G.paused) return;
+  const W = field.clientWidth, H = field.clientHeight;
+  for(const b of G.balls){
+    if(!b.alive && !b.floating) continue;
+    b.x += b.vx*dt; b.y += b.vy*dt;
+    if(b.x<0){ b.x=0; b.vx=Math.abs(b.vx); } else if(b.x>W-b.size){ b.x=Math.max(0,W-b.size); b.vx=-Math.abs(b.vx); }
+    if(b.y<0){ b.y=0; b.vy=Math.abs(b.vy); } else if(b.y>H-b.size){ b.y=Math.max(0,H-b.size); b.vy=-Math.abs(b.vy); }
+    place(b);
+  }
+}
+
+function bump(el){ el.classList.add('bump'); setTimeout(()=>el.classList.remove('bump'),180); }
+
+function hit(b){
+  if(!G || G.paused || G.locked || !b.alive) return;
+  b.alive = false;
+  if(b.correct){
+    G.locked = true; G.ok++; $('okN').textContent = G.ok; bump($('okN').parentElement);
+    soundOk();
+    b.floating = false;
+    b.el.classList.add('win');
+    G.balls.forEach(o => { if(o!==b && o.alive){ o.alive=false; o.el.classList.add('fade'); } });
+    questionEl.textContent = G.q.text.replace('?', G.q.answer); questionEl.classList.add('done');
+    setTimeout(() => { if(G) nextQuestion(); }, 1100);
+  } else {
+    G.bad++; $('badN').textContent = G.bad; bump($('badN').parentElement);
+    soundBad();
+    b.el.classList.add('pop');
+    setTimeout(() => b.el.remove(), 400);
+  }
+}
+
+/* ===== Pauze en terug naar menu ===== */
+$('btnPause').addEventListener('click', () => {
+  if(!G) return; G.paused = !G.paused;
+  $('paused').classList.toggle('hidden', !G.paused);
+  $('btnPause').classList.toggle('on', G.paused);
+  $('btnPause').textContent = G.paused ? '▶' : '⏸';
+  lastT = performance.now();
+});
+$('paused').addEventListener('pointerdown', () => $('btnPause').click());
+
+// menu-knop: ingedrukt houden (tegen per ongeluk tikken door leerlingen)
+(function(){
+  const btn = $('btnMenu'); let timer = null;
+  const start = e => { e.preventDefault(); btn.classList.add('holding'); timer = setTimeout(() => { stop(); toMenu(); }, 900); };
+  const stop = () => { clearTimeout(timer); btn.classList.remove('holding'); };
+  btn.addEventListener('pointerdown', start);
+  ['pointerup','pointerleave','pointercancel'].forEach(ev => btn.addEventListener(ev, stop));
+})();
+
+function toMenu(){
+  if(G){
+    if(G.ok + G.bad > 0){
+      const last = $('last');
+      last.textContent = `Laatste oefening (${G.lvl.name}): ${G.ok} juist, ${G.bad} fout`;
+      last.classList.remove('hidden');
+    }
+  }
+  G = null; cancelAnimationFrame(rafId);
+  field.querySelectorAll('.ball').forEach(b => b.remove());
+  $('game').classList.add('hidden'); $('menu').classList.remove('hidden');
+}
+
+window.addEventListener('resize', () => { if(!G) return; const W=field.clientWidth,H=field.clientHeight; G.balls.forEach(b=>{ b.x=Math.min(b.x,Math.max(0,W-b.size)); b.y=Math.min(b.y,Math.max(0,H-b.size)); place(b); }); });
+document.addEventListener('contextmenu', e => e.preventDefault());
+})();
+</script>
+</body>
+</html>
