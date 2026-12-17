@@ -57,12 +57,15 @@ function promptTekst(p) {
 // Elke zin op een eigen regel en na elke vier zinnen een witregel. Dit doen we in code, zodat het altijd klopt.
 function opmaak(tekst) {
   const schoon = tekst.replace(/\*\*|__/g, "").replace(/^#+\s*/gm, "");
-  const zinnen = [];
+  // Regels die midden in een zin eindigen (geen punt, vraagteken of uitroepteken) plakken we aan de volgende vast.
+  const regels = [];
   for (const regel of schoon.split(/\r?\n/)) {
     const r = regel.trim();
     if (!r) continue;
-    zinnen.push(...r.split(/(?<=[.!?]["”»]?)\s+(?=["“«„]?[A-ZÀ-Ý])/).map((z) => z.trim()).filter(Boolean));
+    if (regels.length && !/[.!?]["”»]?$/.test(regels[regels.length - 1])) regels[regels.length - 1] += " " + r;
+    else regels.push(r);
   }
+  const zinnen = regels.flatMap((r) => r.split(/(?<=[.!?]["”»]?)\s+(?=["“«„]?[A-ZÀ-Ý])/).map((z) => z.trim()).filter(Boolean));
   const uit = [];
   zinnen.forEach((z, i) => { if (i && i % 4 === 0) uit.push(""); uit.push(z); });
   return uit.join("\n");
@@ -74,7 +77,18 @@ function parseerVerhaallijn(t) {
   return { titel: (m ? m[1] : "").replace(/\*\*/g, "").trim(), verhaallijn: (v || t).trim() };
 }
 
+// Bij tijdelijke drukte (overbelasting) proberen we maximaal drie keer.
 async function vraag(prompt, maxTokens) {
+  for (let poging = 1; ; poging++) {
+    try { return await vraagEenmaal(prompt, maxTokens); }
+    catch (e) {
+      if (poging >= 3 || !/high demand|overload|unavailable|try again/i.test(e.message)) throw e;
+      await new Promise((r) => setTimeout(r, 3000 * poging));
+    }
+  }
+}
+
+async function vraagEenmaal(prompt, maxTokens) {
   if (process.env.GEMINI_API_KEY) {
     const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(GEMINI_MODEL)}:generateContent`, {
       method: "POST",
