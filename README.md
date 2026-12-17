@@ -9,7 +9,7 @@ Losse klasapps van Maarten. Het leerplatform staat apart (repo `leerplatform`).
 | `letterapp/` | Letterapp (Veilig Leren Lezen) | GitHub Pages |
 | `letterdictee/` | Letterdictee | GitHub Pages |
 | `getallenkennis/` | Getallenkennis (tienveld/twintigveld, TouchTV) | GitHub Pages |
-| `bewegend-rekenen/` | Bewegend rekenen (ballen met antwoorden, touch-tv) | GitHub Pages |
+| `bewegend-rekenen/` | Bewegend rekenen (6 spelvormen: ballen, ballonnen, mollen, tik ze allemaal, slepen, kikker; touch-tv) | GitHub Pages |
 | `klasquiz/` | Klasquiz (React/Vite + eigen Supabase-project) | Vercel, Root Directory `klasquiz` |
 
 Klasquiz is NIET de "Quiz van de week" op het leerplatform; ze werken volledig los van elkaar.

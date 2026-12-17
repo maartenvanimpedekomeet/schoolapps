@@ -90,6 +90,52 @@
   #over .btns{display:flex; gap:16px; justify-content:center;}
   #over button{padding:20px 26px; font-size:24px; font-weight:800; border-radius:16px; border:3px solid var(--line); background:#f4f6f9; cursor:pointer;}
   #over #oAgain{background:var(--green); color:#fff; border-color:var(--green-dark);}
+  .modeh{margin:0 0 8px; font-size:22px;}
+  .modes{display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:10px; margin-bottom:12px;}
+  .modecard{padding:14px; text-align:left; border:3px solid var(--line); border-radius:14px; background:#fff; font-size:20px; font-weight:800; cursor:pointer; line-height:1.2;}
+  .modecard small{display:block; margin-top:4px; font-weight:600; font-size:14.5px; color:var(--muted);}
+  .modecard.active{background:var(--accent); color:#fff; border-color:var(--accent-dark);}
+  .modecard.active small{color:#dce9fb;}
+  .modenote{margin-bottom:12px; padding:8px 12px; background:#fff8e1; border:2px solid #e0b400; border-radius:10px; font-size:15px; font-weight:600;}
+  .level.disabled,.startbtn.disabledmode{opacity:.3; cursor:not-allowed;}
+  .ball .inner{white-space:nowrap;}
+  #question.top{align-items:flex-start; padding-top:10px; font-size:clamp(44px, 11vmin, 150px);}
+  #question.prompt{font-size:clamp(30px, 6.2vmin, 84px);}
+  #question.top.prompt{padding-top:14px;}
+  #field.mode-mollen{background:linear-gradient(#bfe8ff 0,#d4f0c0 20%,#6fbd4f 100%);}
+  /* mollen */
+  .hole{position:absolute; overflow:hidden;}
+  .hole .dirt{position:absolute; left:0; bottom:0; width:100%; height:28%; background:radial-gradient(ellipse at 50% 35%, #3b2410 0 55%, #5e3b1c 56% 100%); border-radius:50%; z-index:2;}
+  .mole{position:absolute; left:11%; width:78%; bottom:12%; height:76%; background:#8d5524; border-radius:50% 50% 18% 18% / 58% 58% 18% 18%; transform:translateY(135%); transition:transform .25s cubic-bezier(.3,1.5,.5,1); display:flex; align-items:flex-end; justify-content:center; padding-bottom:30%; cursor:pointer; box-shadow:inset -6px -8px 14px rgba(0,0,0,.25), inset 5px 5px 10px rgba(255,255,255,.2); z-index:1; touch-action:none;}
+  .mole.up{transform:none;}
+  .mole:not(.up){pointer-events:none;}
+  .mole .eyes{position:absolute; top:15%; left:0; width:100%; display:flex; justify-content:center; gap:20%;}
+  .mole .eyes i{width:13%; aspect-ratio:1; background:#111; border-radius:50%; display:block;}
+  .mole .plaque{background:#fff3d6; color:#3b2410; font-weight:900; border-radius:14px; padding:.05em .35em; border:3px solid #3b2410;}
+  .mole.gold{background:#e5b400;}
+  .mole.bonk{background:#c0392b;}
+  /* slepen */
+  .bin{position:absolute; border:5px dashed #14233a; border-radius:20px; background:rgba(255,255,255,.78); display:flex; align-items:center; justify-content:center; font-weight:900; font-size:clamp(34px,8vmin,100px); color:#14233a; transition:transform .15s, background .15s; z-index:1; text-align:center; line-height:1.1;}
+  .bin.bump{transform:scale(1.06); background:#e7f7ee; border-color:var(--green);}
+  .token{position:absolute; left:0; top:0; padding:.28em .75em; border-radius:999px; color:#fff; font-weight:900; font-size:clamp(32px,6.2vmin,76px); box-shadow:inset -4px -6px 10px rgba(0,0,0,.2), 0 6px 12px rgba(0,0,0,.25); cursor:grab; white-space:nowrap; touch-action:none; will-change:transform; z-index:2; text-shadow:0 2px 3px rgba(0,0,0,.3);}
+  .token.drag{z-index:6; box-shadow:inset -4px -6px 10px rgba(0,0,0,.2), 0 16px 26px rgba(0,0,0,.35); outline:5px solid rgba(255,255,255,.8);}
+  .token.wrong{background:var(--red) !important; outline:6px solid rgba(214,52,42,.4);}
+  .token.gone{opacity:0; transition:opacity .25s;}
+  /* kikker */
+  .river{position:absolute; left:0; right:0; bottom:0; background:linear-gradient(#7cc6f2 0%, #3f9ad6 45%, #2a78b8 100%); overflow:hidden; z-index:1;}
+  .river::before{content:''; position:absolute; inset:0; background:repeating-linear-gradient(100deg, rgba(255,255,255,.12) 0 40px, transparent 40px 110px); animation:flow 9s linear infinite;}
+  @keyframes flow{to{background-position:220px 0;}}
+  .pad{position:absolute; background:radial-gradient(ellipse at 40% 35%, #5ccf6e, #1f9a46); border:3px solid #157a37; border-radius:50%; display:flex; align-items:center; justify-content:center; color:#fff; font-weight:900; text-shadow:0 2px 2px rgba(0,0,0,.35); animation:bob 2.6s ease-in-out infinite; transition:background .2s, opacity .3s;}
+  @keyframes bob{0%,100%{transform:translateY(0)} 50%{transform:translateY(7px)}}
+  .pad.sunk{background:#d6342a; border-color:#9c2019; opacity:.5; animation:none;}
+  .pad.gold{background:radial-gradient(ellipse at 40% 35%, #ffe066, #e5b400); border-color:#b38900;}
+  .plbl{position:absolute; transform:translateX(-50%); color:#fff; font-weight:800; text-shadow:0 1px 2px rgba(0,0,0,.4);}
+  .zone{position:absolute; top:0; bottom:0; cursor:pointer; z-index:3; touch-action:none;}
+  .frog{position:absolute; z-index:4; transition:left .55s ease-in-out; text-align:center; line-height:1; pointer-events:none;}
+  .frog .f{display:block; animation:bob 2.6s ease-in-out infinite;}
+  .frog.hop .f{animation:hop .55s ease-in-out;}
+  @keyframes hop{0%{transform:translateY(0)} 50%{transform:translateY(-120px)} 100%{transform:translateY(0)}}
+  .frog .jump{position:absolute; left:50%; top:-.9em; transform:translateX(-50%); font-size:.34em; background:#fff; color:#14233a; border:3px solid #14233a; border-radius:999px; padding:.05em .45em; font-weight:900; white-space:nowrap;}
   #paused{position:absolute; inset:0; background:rgba(20,35,58,.55); color:#fff; display:flex; align-items:center; justify-content:center; font-size:64px; font-weight:900; z-index:10;}
 </style>
 </head>
@@ -99,13 +145,16 @@
 <div id="menu">
   <div class="wrap">
     <h1>🎈 Bewegend rekenen</h1>
-    <p class="sub">Kies het niveau. De leerlingen tikken op de bal met het juiste antwoord.</p>
+    <p class="sub">Kies eerst de spelvorm en daarna het niveau.</p>
     <div id="last" class="last hidden"></div>
 
+    <h2 class="modeh">Spelvorm</h2>
+    <div class="modes" id="modes"></div>
+    <div id="modeNote" class="modenote hidden"></div>
+
     <div class="settings">
-      <div class="setting"><label>Spelvorm</label><div class="seg" id="setMode"></div></div>
       <div class="setting" id="wrapCount"><label>Aantal ballen</label><div class="seg" id="setCount"></div></div>
-      <div class="setting"><label>Snelheid</label><div class="seg" id="setSpeed"></div></div>
+      <div class="setting" id="wrapSpeed"><label>Snelheid</label><div class="seg" id="setSpeed"></div></div>
       <div class="setting"><label>Geluid</label><div class="seg" id="setSound"></div></div>
     </div>
 
@@ -257,7 +306,7 @@ const GROUPS = [
   ]},
 ];
 const LEVELS = {};
-window.__levels = LEVELS; // handig om de generatoren te testen
+window.__levels = LEVELS; window.__br = { next:()=>nextQuestion(), state:()=>G, start:l=>startGame(l) }; // handig om de generatoren te testen
 GROUPS.forEach(g => g.levels.forEach(l => { l.group = g.title; LEVELS[l.id] = l; }));
 
 /* ================= Instellingen ================= */
@@ -277,9 +326,39 @@ function buildSeg(el, options, current, onPick){
     el.appendChild(b);
   });
 }
-function applyModeUI(){ $('wrapCount').classList.toggle('hidden', settings.mode==='ballon'); }
-buildSeg($('setMode'), [['ball','🎯 Ballen kris kras'],['ballon','🎈 Ballonnen (5 levens)']], settings.mode, v=>{settings.mode=v; store.set('mode',v); applyModeUI();});
-applyModeUI();
+const MODES = {
+  ball:    { emoji:'🎯', name:'Ballen kris kras',   sub:'Tik de bal met het juiste antwoord' },
+  ballon:  { emoji:'🎈', name:'Ballonnen',          sub:'5 levens, de ballonnen stijgen steeds sneller' },
+  mollen:  { emoji:'🐹', name:'Mollen',             sub:'Tik de juiste mol voor hij wegduikt' },
+  allemaal:{ emoji:'✅', name:'Tik ze allemaal',    sub:'Meerdere sommen zijn juist: vind ze allemaal' },
+  slepen:  { emoji:'🧺', name:'Slepen naar de bak', sub:'Sleep elke som naar de juiste bak' },
+  kikker:  { emoji:'🐸', name:'Kikker op de lijn',  sub:'Tik waar de kikker landt (+ en − tot 100)' },
+};
+if(!MODES[settings.mode]) settings.mode = 'ball';
+function lineOK(lvl){   // kan dit niveau op een getallenlijn (+ en − met uitkomsten tot 100)?
+  if(lvl._line === undefined){ let ok = true; for(let i=0;i<80 && ok;i++){ const q = lvl.gen(); ok = /^\d+ [+−] \d+ = \?$/.test(q.text) && q.max<=100 && q.answer<=100; } lvl._line = ok; }
+  return lvl._line;
+}
+function applyModeUI(){
+  const m = settings.mode;
+  $('wrapCount').classList.toggle('hidden', ['ballon','kikker','slepen'].includes(m));
+  $('wrapSpeed').classList.toggle('hidden', m==='kikker');
+  document.querySelectorAll('.level[data-lvl]').forEach(b => b.classList.toggle('disabled', m==='kikker' && !lineOK(LEVELS[b.dataset.lvl])));
+  const ts = document.getElementById('tafStart'); if(ts) ts.classList.toggle('disabledmode', m==='kikker');
+  const note = $('modeNote');
+  note.classList.toggle('hidden', m!=='kikker');
+  note.textContent = 'Kikker op de lijn werkt alleen met optellen en aftrekken tot 100. Grijze niveaus (tafels, tot 1000, aanvullen) zijn hier niet beschikbaar.';
+  [...$('modes').children].forEach(c => c.classList.toggle('active', c.dataset.mode===m));
+}
+(function(){
+  const box = $('modes');
+  Object.entries(MODES).forEach(([id,m]) => {
+    const b = document.createElement('button'); b.className='modecard'; b.dataset.mode=id;
+    b.innerHTML = `${m.emoji} ${m.name}<small>${m.sub}</small>`;
+    b.addEventListener('click', () => { settings.mode=id; store.set('mode',id); applyModeUI(); });
+    box.appendChild(b);
+  });
+})();
 buildSeg($('setCount'), [[4,'4'],[6,'6'],[8,'8'],[10,'10']], settings.count, v=>{settings.count=v; store.set('count',v);});
 buildSeg($('setSpeed'), [[0.5,'🐢 Traag'],[1,'Gemiddeld'],[1.8,'🚀 Snel']], settings.speed, v=>{settings.speed=v; store.set('speed',v);});
 buildSeg($('setSound'), [[true,'🔊 Aan'],[false,'🔇 Uit']], settings.sound, v=>{settings.sound=v; store.set('sound',v);});
@@ -296,6 +375,7 @@ GROUPS.forEach(g => {
   g.levels.forEach(l => {
     const b = document.createElement('button'); b.className='level';
     b.innerHTML = `${l.name}<small>${l.sub}</small>`;
+    b.dataset.lvl = l.id;
     b.addEventListener('click', () => startGame(l.id));
     grid.appendChild(b);
   });
@@ -339,6 +419,8 @@ function buildTafelPicker(box){
   refresh();
 }
 
+applyModeUI();
+
 /* ================= Geluid ================= */
 let actx = null;
 function tone(freq, dur, type, vol, when){
@@ -366,12 +448,13 @@ const LIVES = 5, SPEEDUP = 1.07, MAXMUL = 3.2;
 function renderLives(){ $('lives').textContent = '❤️'.repeat(Math.max(0,G.lives)) + '🖤'.repeat(Math.max(0,LIVES-G.lives)); }
 function startGame(levelOrId){
   const lvl = typeof levelOrId === 'string' ? LEVELS[levelOrId] : levelOrId;
+  if(settings.mode==='kikker' && !lineOK(lvl)) return;
   G = { lvl, mode:settings.mode, ok:0, bad:0, q:null, prevText:'', balls:[], locked:false, paused:false, over:false,
         lives:LIVES, speedMul:settings.speed, t:0 };
   $('over').classList.add('hidden'); $('confirm').classList.add('hidden');
   $('lives').classList.toggle('hidden', G.mode!=='ballon'); renderLives();
   $('menu').classList.add('hidden'); $('game').classList.remove('hidden');
-  $('lvlName').textContent = `${G.mode==='ballon'?'🎈 ':''}${lvl.group}: ${lvl.name}`;
+  $('lvlName').textContent = `${MODES[G.mode].emoji} ${lvl.group}: ${lvl.name}`;
   $('okN').textContent = 0; $('badN').textContent = 0;
   $('paused').classList.add('hidden'); $('btnPause').classList.remove('on'); $('btnPause').textContent='⏸';
   // eerste keer geluid ontgrendelen (gebruikersgebaar)
@@ -404,8 +487,13 @@ function makeChoices(q, n){
 function ballSize(){ const m = Math.min(field.clientWidth, field.clientHeight); return Math.max(88, Math.min(180, m*0.19)); }
 
 function nextQuestion(){
-  field.querySelectorAll('.ball').forEach(b => b.remove());
+  field.querySelectorAll('.ball, .gx').forEach(b => b.remove());
   G.balls = []; G.locked = false;
+  questionEl.className = ''; field.className = 'mode-'+G.mode;
+  if(G.mode==='mollen'){ startMollen(); return; }
+  if(G.mode==='allemaal'){ startAllemaal(); return; }
+  if(G.mode==='slepen'){ startSlepen(); return; }
+  if(G.mode==='kikker'){ startKikker(); return; }
   G.q = newQuestion();
   questionEl.textContent = G.q.text; questionEl.classList.remove('done');
   if(G.mode==='ballon'){ spawnBalloons(); return; }
@@ -459,6 +547,9 @@ function loop(t){
   const dt = Math.min(.05, (t-lastT)/1000); lastT = t;
   if(!G || G.paused) return;
   const W = field.clientWidth, H = field.clientHeight;
+  if(G.mode==='mollen'){ G.t += dt; tickMollen(); return; }
+  if(G.mode==='kikker') return;
+  if(G.mode==='slepen'){ tickTokens(dt); return; }
   if(G.mode==='ballon'){
     G.t += dt;
     for(const b of G.balls){
@@ -477,11 +568,12 @@ function loop(t){
     if(!b.alive && !b.floating) continue;
     b.x += b.vx*dt; b.y += b.vy*dt;
     if(b.x<0){ b.x=0; b.vx=Math.abs(b.vx); } else if(b.x>W-b.size){ b.x=Math.max(0,W-b.size); b.vx=-Math.abs(b.vx); }
-    if(b.y<0){ b.y=0; b.vy=Math.abs(b.vy); } else if(b.y>H-b.size){ b.y=Math.max(0,H-b.size); b.vy=-Math.abs(b.vy); }
+    if(b.y<(b.minY||0)){ b.y=b.minY||0; b.vy=Math.abs(b.vy); } else if(b.y>H-b.size){ b.y=Math.max(0,H-b.size); b.vy=-Math.abs(b.vy); }
     place(b);
   }
 }
 
+/* (applyModeUI wordt na het bouwen van het menu aangeroepen) */
 function bump(el){ el.classList.add('bump'); setTimeout(()=>el.classList.remove('bump'),180); }
 
 function later(ms, fn){ const g = G; setTimeout(() => { if(G===g && !g.over) fn(); }, ms); }
@@ -493,6 +585,7 @@ function loseLife(){
 
 function hit(b){
   if(!G || G.paused || G.locked || G.over || !b.alive) return;
+  if(G.mode==='allemaal'){ hitAll(b); return; }
   b.alive = false;
   if(b.correct){
     G.locked = true; G.ok++; $('okN').textContent = G.ok; bump($('okN').parentElement);
@@ -529,6 +622,255 @@ function gameOver(){
   setTimeout(() => { if(G && G.over) $('over').classList.remove('hidden'); }, 700);
 }
 
+/* ================= Gedeelde hulp voor de extra spelvormen ================= */
+function addOk(){ G.ok++; $('okN').textContent = G.ok; bump($('okN').parentElement); soundOk(); }
+function addBad(){ loseLife(); soundBad(); }
+function showAnswer(){ questionEl.textContent = G.q.text.replace('?', G.q.answer); }
+
+// oefening -> som zonder "= ?"  (aanvullen "7 + ? = 10" wordt "10 − 7")
+function exprOf(q){ const m = q.text.match(/^(\d+) \+ \? = (\d+)$/); return m ? `${m[2]} − ${m[1]}` : q.text.replace(' = ?',''); }
+// verzamel veel verschillende sommen van het gekozen niveau, gegroepeerd per uitkomst
+function exprPool(lvl, tries){
+  const by = new Map(), seen = new Set();
+  for(let i=0;i<tries;i++){ const q = lvl.gen(), e = exprOf(q); if(seen.has(e)) continue; seen.add(e); if(!by.has(q.answer)) by.set(q.answer,[]); by.get(q.answer).push(e); }
+  return by;
+}
+
+/* ================= 🐹 Mollen ================= */
+function startMollen(){
+  const W = field.clientWidth, H = field.clientHeight;
+  G.q = newQuestion(); questionEl.textContent = G.q.text; questionEl.classList.add('top');
+  const n = Math.min(6, settings.count), vals = makeChoices(G.q, n);
+  const cols = 3, rows = 2, topPad = Math.max(110, H*0.22), cellW = W/cols, cellH = (H-topPad-8)/rows;
+  const hw = Math.min(cellW*0.6, cellH*0.88, 240), hh = hw*1.15;
+  const spots = []; for(let rr=0;rr<rows;rr++) for(let c=0;c<cols;c++) spots.push([c*cellW+(cellW-hw)/2, topPad+rr*cellH+(cellH-hh)/2+6]);
+  shuffle(spots);
+  const D = 3.4/Math.pow(settings.speed,.75);                 // hoelang een mol zichtbaar blijft
+  const gap = Math.max(.35, D*.2);
+  G.t = 0; G.moles = [];
+  vals.forEach((v,i) => {
+    const h = document.createElement('div'); h.className='hole gx';
+    h.style.cssText = `left:${spots[i][0]}px; top:${spots[i][1]}px; width:${hw}px; height:${hh}px;`;
+    h.innerHTML = `<div class="mole" style="font-size:${hw*(String(v).length>=3?.2:.26)}px"><div class="eyes"><i></i><i></i></div><div class="plaque">${v}</div></div><div class="dirt"></div>`;
+    const m = { el:h.firstChild, v, correct: v===G.q.answer, up:false, done:false, tShow:.3+i*gap+Math.random()*.25 };
+    m.tHide = m.tShow + D;
+    m.el.addEventListener('pointerdown', ev => { ev.preventDefault(); hitMole(m); });
+    field.appendChild(h); G.moles.push(m);
+  });
+  shuffle(G.moles).forEach((m,i) => { m.tShow = .3 + i*gap + Math.random()*.25; m.tHide = m.tShow + D; });
+}
+function tickMollen(){
+  for(const m of G.moles){
+    if(m.done) continue;
+    if(!m.up && G.t >= m.tShow){ m.up = true; m.el.classList.add('up'); }
+    if(m.up && G.t >= m.tHide){
+      m.up = false; m.done = true; m.el.classList.remove('up');
+      if(m.correct && !G.locked) missedMole();
+    }
+  }
+}
+function retractAll(except){ G.moles.forEach(o => { if(o!==except){ o.done = true; o.up = false; o.el.classList.remove('up'); } }); }
+function hitMole(m){
+  if(!G || G.paused || G.locked || G.over || !m.up) return;
+  m.up = false; m.done = true;
+  if(m.correct){
+    G.locked = true; addOk(); m.el.classList.add('gold'); retractAll(m);
+    showAnswer(); questionEl.classList.add('done'); later(1100, nextQuestion);
+  } else {
+    addBad(); m.el.classList.add('bonk'); setTimeout(() => m.el.classList.remove('up'), 300);
+  }
+}
+function missedMole(){
+  G.locked = true; addBad(); retractAll(null);
+  showAnswer(); questionEl.classList.add('missed'); later(1500, nextQuestion);
+}
+
+/* ================= ✅ Tik ze allemaal ================= */
+function buildSet(n){
+  const pool = exprPool(G.lvl, 700), keys = [...pool.keys()];
+  const nc = n>=6 ? r(2,3) : 2;
+  const fill = (cor, excl) => { const w = []; shuffle(keys.filter(excl)).forEach(k => { if(w.length < n-cor.length) w.push(pick(pool.get(k))); }); return w; };
+  // A: alle sommen met dezelfde uitkomst
+  const multi = keys.filter(k => pool.get(k).length>=2);
+  if(multi.length && Math.random()<.75){
+    const T = pick(multi), cor = shuffle([...pool.get(T)]).slice(0,nc), wrong = fill(cor, k => k!==T);
+    if(wrong.length>=2) return { title:`Tik alle sommen met uitkomst ${T}`, correct:cor, wrong };
+  }
+  // B: even of oneven
+  const par = pick([0,1]), pc = keys.filter(k=>k%2===par), pw = keys.filter(k=>k%2!==par);
+  if(pc.length>=2 && pw.length>=2){
+    const cor = shuffle(pc).slice(0,nc).map(k=>pick(pool.get(k))), wrong = shuffle(pw).slice(0,n-cor.length).map(k=>pick(pool.get(k)));
+    return { title:`Tik alle sommen met een ${par===0?'even':'oneven'} uitkomst`, correct:cor, wrong };
+  }
+  // C: groter dan het midden
+  const sorted = [...keys].sort((a,b)=>a-b), M = sorted[Math.floor(sorted.length/2)];
+  const hi = sorted.filter(k=>k>M), lo = sorted.filter(k=>k<=M);
+  const cor = shuffle(hi).slice(0,nc).map(k=>pick(pool.get(k))), wrong = shuffle(lo).slice(0,n-cor.length).map(k=>pick(pool.get(k)));
+  return { title:`Tik alle sommen met een uitkomst groter dan ${M}`, correct:cor, wrong };
+}
+function startAllemaal(){
+  const W = field.clientWidth, H = field.clientHeight;
+  const set = buildSet(settings.count);
+  G.q = { text:set.title, answer:null }; questionEl.textContent = set.title; questionEl.classList.add('top','prompt');
+  const size = Math.min(230, ballSize()*1.3);
+  const base = 105*settings.speed*Math.min(1.4, Math.max(.6, Math.min(W,H)/700));
+  G.left = set.correct.length; const minY = Math.max(90, H*0.15);
+  shuffle([...set.correct.map(t=>[t,true]), ...set.wrong.map(t=>[t,false])]).forEach(([t,c],i) => {
+    const el = document.createElement('div'); el.className='ball';
+    el.style.width = el.style.height = size+'px'; el.style.background = COLORS[i % COLORS.length];
+    el.style.fontSize = Math.min(size*.34, size*.86/(t.length*.6+.2)) + 'px';
+    el.innerHTML = `<div class="inner">${t}</div>`;
+    const ang = Math.random()*Math.PI*2, sp = base*(0.7+Math.random()*0.7);
+    const b = { el, t, v:t, size, alive:true, correct:c, minY:minY, x:Math.random()*Math.max(1,W-size), y:minY+Math.random()*Math.max(1,H-minY-size), vx:Math.cos(ang)*sp, vy:Math.sin(ang)*sp };
+    if(Math.abs(b.vx) < base*.25) b.vx = (b.vx<0?-1:1)*base*.4;
+    if(Math.abs(b.vy) < base*.25) b.vy = (b.vy<0?-1:1)*base*.4;
+    el.addEventListener('pointerdown', ev => { ev.preventDefault(); hit(b); });
+    field.appendChild(el); G.balls.push(b); place(b);
+  });
+}
+function hitAll(b){
+  b.alive = false;
+  if(b.correct){
+    addOk(); b.el.classList.add('win'); setTimeout(() => b.el.remove(), 650);
+    if(--G.left === 0){
+      G.locked = true;
+      G.balls.forEach(o => { if(o.alive){ o.alive=false; o.el.classList.add('fade'); } });
+      questionEl.textContent = 'Allemaal gevonden! 🎉'; questionEl.classList.add('done');
+      later(1200, nextQuestion);
+    }
+  } else {
+    addBad(); b.el.classList.add('pop'); setTimeout(() => b.el.remove(), 400);
+  }
+}
+
+/* ================= 🧺 Slepen naar de bak ================= */
+function buildSort(){
+  const pool = exprPool(G.lvl, 700), keys = [...pool.keys()];
+  const sorted = [...keys].sort((a,b)=>a-b);
+  const ev = keys.filter(k=>k%2===0), od = keys.filter(k=>k%2===1);
+  const E = k => pick(pool.get(k));
+  const types = [];
+  if(keys.length>=3) types.push('uitkomst','uitkomst');
+  if(ev.length>=2 && od.length>=2) types.push('even');
+  if(sorted.length>=6) types.push('grens');
+  const type = pick(types.length ? types : ['uitkomst']);
+  if(type==='even'){
+    const items = [];
+    shuffle(ev).slice(0,3).forEach(k=>items.push({t:E(k), bin:0})); shuffle(od).slice(0,3).forEach(k=>items.push({t:E(k), bin:1}));
+    return { title:'Even of oneven? Sleep elke som naar de juiste bak', bins:[{label:'Even'},{label:'Oneven'}], items:shuffle(items) };
+  }
+  if(type==='grens'){
+    const N = sorted[Math.floor(sorted.length/2)], lo = sorted.filter(k=>k<N), hi = sorted.filter(k=>k>N);
+    if(lo.length>=2 && hi.length>=2){
+      const items = [];
+      shuffle(lo).slice(0,3).forEach(k=>items.push({t:E(k), bin:0})); shuffle(hi).slice(0,3).forEach(k=>items.push({t:E(k), bin:1}));
+      return { title:'Sleep elke som naar de juiste bak', bins:[{label:`kleiner dan ${N}`},{label:`groter dan ${N}`}], items:shuffle(items) };
+    }
+  }
+  const nb = Math.min(3, keys.length), chosen = shuffle(keys).slice(0,nb).sort((a,b)=>a-b), items = [];
+  chosen.forEach((k,bi) => shuffle([...pool.get(k)]).slice(0, Math.random()<.5?2:1).forEach(t => items.push({t, bin:bi})));
+  return { title:'Sleep elke som naar zijn uitkomst', bins:chosen.map(k=>({label:String(k)})), items:shuffle(items).slice(0,7) };
+}
+function startSlepen(){
+  const W = field.clientWidth, H = field.clientHeight;
+  const round = buildSort();
+  G.q = { text:round.title, answer:null }; questionEl.textContent = round.title; questionEl.classList.add('top','prompt');
+  const nb = round.bins.length, binH = Math.max(110, H*0.22), gapB = 14, binW = (W - gapB*(nb+1))/nb;
+  G.bins = round.bins.map((bn,i) => {
+    const el = document.createElement('div'); el.className='bin gx'; el.textContent = bn.label;
+    const o = { el, x:gapB+i*(binW+gapB), y:H-binH-10, w:binW, h:binH };
+    el.style.cssText = `left:${o.x}px; top:${o.y}px; width:${o.w}px; height:${o.h}px;`;
+    field.appendChild(el); return o;
+  });
+  G.playH = H - binH - 24; G.left = round.items.length;
+  const base = 70*settings.speed*Math.min(1.4, Math.max(.6, Math.min(W,H)/700));
+  round.items.forEach((it,i) => {
+    const el = document.createElement('div'); el.className='token gx'; el.textContent = it.t; el.style.background = COLORS[i % COLORS.length];
+    field.appendChild(el);
+    const w = el.offsetWidth, h = el.offsetHeight, ang = Math.random()*Math.PI*2, sp = base*(0.7+Math.random()*0.7);
+    const b = { el, t:it.t, bin:it.bin, w, h, size:w, alive:true, drag:null,
+      x:Math.random()*Math.max(1,W-w), y:Math.random()*Math.max(1,G.playH-h), vx:Math.cos(ang)*sp || base, vy:Math.sin(ang)*sp || base };
+    if(Math.abs(b.vx) < base*.25) b.vx = (b.vx<0?-1:1)*base*.4;
+    if(Math.abs(b.vy) < base*.25) b.vy = (b.vy<0?-1:1)*base*.4;
+    const pos = ev => { const rc = field.getBoundingClientRect(); return [ev.clientX-rc.left, ev.clientY-rc.top]; };
+    el.addEventListener('pointerdown', ev => {
+      if(!G || G.paused || G.locked || !b.alive || b.drag) return;
+      ev.preventDefault(); el.setPointerCapture(ev.pointerId);
+      const [px,py] = pos(ev); b.drag = { id:ev.pointerId, dx:px-b.x, dy:py-b.y }; el.classList.add('drag');
+    });
+    el.addEventListener('pointermove', ev => {
+      if(!b.drag || b.drag.id!==ev.pointerId) return;
+      const [px,py] = pos(ev); b.x = px-b.drag.dx; b.y = py-b.drag.dy; place(b);
+    });
+    const end = ev => { if(!b.drag || b.drag.id!==ev.pointerId) return; b.drag = null; el.classList.remove('drag'); dropToken(b); };
+    el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+    G.balls.push(b); place(b);
+  });
+}
+function tickTokens(dt){
+  const W = field.clientWidth;
+  for(const b of G.balls){
+    if(!b.alive || b.drag) continue;
+    b.x += b.vx*dt; b.y += b.vy*dt;
+    if(b.x<0){ b.x=0; b.vx=Math.abs(b.vx); } else if(b.x>W-b.w){ b.x=Math.max(0,W-b.w); b.vx=-Math.abs(b.vx); }
+    const maxY = Math.max(0, G.playH-b.h);
+    if(b.y<0){ b.y=0; b.vy=Math.abs(b.vy); } else if(b.y>maxY){ b.y=maxY; b.vy=-Math.abs(b.vy); }
+    place(b);
+  }
+}
+function dropToken(b){
+  if(!G || G.over) return;
+  const cx = b.x+b.w/2, cy = b.y+b.h/2, pad = 24;
+  const bi = G.bins.findIndex(o => cx>=o.x-pad && cx<=o.x+o.w+pad && cy>=o.y-pad && cy<=o.y+o.h+pad);
+  if(bi < 0){ b.y = Math.min(b.y, Math.max(0,G.playH-b.h)); place(b); return; }   // niet boven een bak: blijft gewoon bewegen
+  if(bi === b.bin){
+    b.alive = false; addOk(); b.el.classList.add('gone'); setTimeout(() => b.el.remove(), 300);
+    const bin = G.bins[bi].el; bin.classList.add('bump'); setTimeout(() => bin.classList.remove('bump'), 250);
+    if(--G.left === 0){ G.locked = true; questionEl.textContent = 'Alles gesorteerd! 🎉'; questionEl.classList.add('done'); later(1200, nextQuestion); }
+  } else {
+    addBad(); b.el.classList.add('wrong'); setTimeout(() => b.el.classList.remove('wrong'), 500);
+    b.y = Math.random()*Math.max(1, G.playH-b.h)*.5; b.x = Math.random()*Math.max(1, field.clientWidth-b.w); place(b);   // terug in het speelveld
+  }
+}
+
+/* ================= 🐸 Kikker op de getallenlijn ================= */
+function startKikker(){
+  const W = field.clientWidth, H = field.clientHeight;
+  G.q = newQuestion(); questionEl.textContent = G.q.text; questionEl.classList.add('top');
+  const m = G.q.text.match(/^(\d+) ([+−]) (\d+)/), a = +m[1], op = m[2], jump = +m[3], end = G.q.answer;
+  let lo, hi;
+  if(G.q.max <= 20){ lo = 0; hi = G.q.max; }
+  else { lo = Math.max(0, Math.floor((Math.min(a,end)-3)/5)*5); hi = Math.min(100, Math.ceil((Math.max(a,end)+3)/5)*5); }
+  if(hi-lo < 10){ hi = Math.min(100, lo+10); lo = Math.max(0, hi-10); }
+  const rh = H*0.46, river = document.createElement('div'); river.className='river gx'; river.style.height = rh+'px';
+  field.appendChild(river);
+  const padX = 50, step = (W-2*padX)/(hi-lo), d = Math.min(84, step*.86), padY = rh*.5;
+  const cx = n => padX + (n-lo)*step;
+  G.pads = {}; G.locked = false;
+  for(let n=lo;n<=hi;n++){
+    const p = document.createElement('div'); p.className='pad'; p.style.cssText = `left:${cx(n)-d/2}px; top:${padY-d*.31}px; width:${d}px; height:${d*.62}px; animation-delay:${(-Math.random()*2.6).toFixed(2)}s; font-size:${d*.4}px;`;
+    if(d >= 40) p.textContent = n;
+    else if(n%5===0 || n===a){ const l = document.createElement('div'); l.className='plbl'; l.textContent = n; l.style.cssText = `left:${cx(n)}px; top:${padY+d*.4}px; font-size:22px;`; river.appendChild(l); }
+    river.appendChild(p); G.pads[n] = { el:p, done:false };
+    const z = document.createElement('div'); z.className='zone'; z.style.cssText = `left:${cx(n)-step/2}px; width:${step}px;`;
+    z.addEventListener('pointerdown', ev => { ev.preventDefault(); hitPad(n, end); });
+    river.appendChild(z);
+  }
+  const fs = Math.min(110, Math.max(64, d*1.3)), fr = document.createElement('div'); fr.className='frog';
+  fr.style.cssText = `font-size:${fs}px; width:${fs}px; left:${cx(a)-fs/2}px; top:${padY-fs*.95}px;`;
+  fr.innerHTML = `<span class="jump">${op}${jump}</span><span class="f">🐸</span>`;
+  river.appendChild(fr); G.frog = fr; G.cx = cx; G.fs = fs;
+}
+function hitPad(n, end){
+  if(!G || G.paused || G.locked || G.over) return;
+  const p = G.pads[n]; if(!p || p.done) return; p.done = true;
+  if(n === end){
+    G.locked = true; addOk();
+    G.frog.style.left = (G.cx(n)-G.fs/2)+'px'; G.frog.classList.add('hop'); p.el.classList.add('gold');
+    showAnswer(); questionEl.classList.add('done'); later(1300, nextQuestion);
+  } else { addBad(); p.el.classList.add('sunk'); }
+}
+
 /* ===== Pauze en terug naar menu ===== */
 $('btnPause').addEventListener('click', () => {
   if(!G || G.over || !$('confirm').classList.contains('hidden')) return; G.paused = !G.paused;
@@ -554,12 +896,12 @@ function toMenu(){
   if(G){
     if(G.ok + G.bad > 0){
       const last = $('last');
-      last.textContent = `Laatste ${G.mode==='ballon'?'ballonnenspel':'oefening'} (${G.lvl.name}): ${G.ok} juist, ${G.bad} fout`;
+      last.textContent = `Laatste spel (${MODES[G.mode].name}, ${G.lvl.name}): ${G.ok} juist, ${G.bad} fout`;
       last.classList.remove('hidden');
     }
   }
   G = null; cancelAnimationFrame(rafId);
-  field.querySelectorAll('.ball').forEach(b => b.remove());
+  field.querySelectorAll('.ball, .gx').forEach(b => b.remove());
   $('game').classList.add('hidden'); $('menu').classList.remove('hidden');
 }
 
