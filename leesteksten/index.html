@@ -32,18 +32,19 @@
 <body>
 <main>
   <h1>📖 Leesteksten maken</h1>
-  <p class="sub">Kies onderwerp, leesniveaus en leeftijd. Je krijgt per niveau een tekst die je als Word of PDF kan downloaden voor Reading Progress in Teams.</p>
+  <p class="sub">Kies onderwerp, leesniveaus en leeftijd. Alle niveaus volgen dezelfde verhaallijn. Je downloadt elke tekst als Word of PDF voor Reading Progress in Teams.</p>
 
   <form id="form" class="panel">
     <div class="row">
       <div style="grid-column: 1 / -1"><label for="onderwerp">Onderwerp</label>
         <input type="text" id="onderwerp" required placeholder="bv. De waterkringloop, vleermuizen, een dag in de middeleeuwen"></div>
-      <div><label for="leeftijd">Leeftijd leerlingen</label><input type="number" id="leeftijd" min="5" max="18" value="9"></div>
+      <div><label for="leeftijd">Leeftijd leerlingen</label><input type="number" id="leeftijd" min="5" max="18" value="8"></div>
       <div><label for="soort">Soort tekst</label>
-        <select id="soort"><option value="informatief">Informatieve tekst</option><option value="verhaal">Verhaal</option><option value="">Maakt niet uit</option></select></div>
-      <div><label for="woorden">Aantal woorden (ongeveer)</label><input type="number" id="woorden" min="30" max="600" step="10" value="150"></div>
+        <select id="soort"><option value="verhaal">Verhaal (met dialoog)</option><option value="informatief">Informatieve tekst</option></select></div>
+      <div style="grid-column: 1 / -1"><label for="moeilijkheid">Leesmoeilijkheid (minstens tien woorden per tekst)</label>
+        <input type="text" id="moeilijkheid" placeholder="bv. verkleinwoorden (-je, -tje, -pje), woorden met 'ui' en 'eu' (leeg laten = geen)"></div>
     </div>
-    <label>Leesniveaus (AVI)</label>
+    <label>Leesniveaus (AVI) en aantal woorden</label>
     <div class="levels" id="levels"></div>
     <p class="links"><a id="selAll">Alles aanvinken</a><a id="selNone">Niets aanvinken</a></p>
     <div style="margin:14px 0"><label for="extra">Extra wensen (optioneel)</label>
@@ -71,10 +72,10 @@ const $ = (id) => document.getElementById(id);
 const levelsEl = $("levels");
 AVI_NIVEAUS.forEach((n) => {
   const l = document.createElement("label"); l.className = "lvl";
-  l.innerHTML = `<input type="checkbox" value="${n.code}"> <span>${n.code} <small>${n.leeftijd}</small></span>`;
+  l.innerHTML = `<input type="checkbox" value="${n.code}"> <span>${n.code} <small>${n.leeftijd}</small></span> <input type="number" class="w" min="30" max="900" step="10" value="${n.woorden}" title="Aantal woorden" style="width:70px;margin-left:auto;padding:3px 5px">`;
   levelsEl.appendChild(l);
 });
-const boxes = () => [...levelsEl.querySelectorAll("input")];
+const boxes = () => [...levelsEl.querySelectorAll("input[type=checkbox]")];
 $("selAll").onclick = () => boxes().forEach((b) => (b.checked = true));
 $("selNone").onclick = () => boxes().forEach((b) => (b.checked = false));
 $("code").value = localStorage.getItem("leesteksten-code") || "";
@@ -85,7 +86,7 @@ function bestandsnaam(onderwerp, niveau, ext) {
   const s = onderwerp.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-zA-Z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "tekst";
   return `${s}-${niveau}.${ext}`;
 }
-function alineas(t) { return t.split(/\n\s*\n/).map((a) => a.replace(/\s*\n\s*/g, " ").trim()).filter(Boolean); }
+function regels(t) { return t.replace(/\r/g, "").trim().split("\n").map((r) => r.trim()); } // elke regel is een zin, een lege regel blijft een witregel
 function download(blob, naam) {
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = naam;
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
@@ -98,7 +99,7 @@ async function maakDocx(titel, tekst) {
     styles: { default: { document: { run: { font: "Arial", size: 28 } } } },
     sections: [{ children: [
       new Paragraph({ spacing: { after: 280 }, children: [new TextRun({ text: titel, bold: true, size: 36 })] }),
-      ...alineas(tekst).map((a) => new Paragraph({ spacing: { after: 200, line: 360 }, children: [new TextRun(a)] })),
+      ...regels(tekst).map((r) => new Paragraph({ spacing: { after: 0, line: 400 }, children: r ? [new TextRun(r)] : [] })),
     ] }],
   });
   return Packer.toBlob(doc);
@@ -110,12 +111,12 @@ function maakPdf(titel, tekst) {
   pdf.setFont("helvetica", "bold"); pdf.setFontSize(20);
   pdf.splitTextToSize(titel, w).forEach((r) => { pdf.text(r, m, y); y += 9; });
   y += 4; pdf.setFont("helvetica", "normal"); pdf.setFontSize(14);
-  for (const a of alineas(tekst)) {
-    for (const r of pdf.splitTextToSize(a, w)) {
+  for (const r of regels(tekst)) {
+    if (!r) { y += 7.5; continue; }
+    for (const rr of pdf.splitTextToSize(r, w)) {
       if (y > h - m) { pdf.addPage(); y = m; }
-      pdf.text(r, m, y); y += 7.5;
+      pdf.text(rr, m, y); y += 7.5;
     }
-    y += 4;
   }
   return pdf.output("blob");
 }
@@ -145,28 +146,33 @@ function foutKaart(k, msg, opnieuw) {
   k.querySelector("button").onclick = opnieuw;
 }
 
-async function genereer(k, p) {
-  k.querySelector(".body").outerHTML = `<div class="body hint">Bezig met schrijven…</div>`;
-  try {
-    const res = await fetch("api/generate", { method: "POST", headers: { "content-type": "application/json" },
-      body: JSON.stringify({ ...p, niveau: k.dataset.niveau, toegangscode: $("code").value }) });
-    const data = await res.json().catch(() => ({ fout: "Onverwacht antwoord van de server." }));
-    if (res.status === 401) { $("codeRow").style.display = "block"; }
-    if (!res.ok) throw new Error(data.fout || "Er ging iets mis.");
-    localStorage.setItem("leesteksten-code", $("code").value);
-    vulKaart(k, data);
-  } catch (e) { foutKaart(k, e.message, () => genereer(k, p)); }
+async function api(body) {
+  const res = await fetch("api/generate", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...body, toegangscode: $("code").value }) });
+  const data = await res.json().catch(() => ({ fout: "Onverwacht antwoord van de server." }));
+  if (res.status === 401) $("codeRow").style.display = "block";
+  if (!res.ok) throw new Error(data.fout || "Er ging iets mis.");
+  localStorage.setItem("leesteksten-code", $("code").value);
+  return data;
 }
-
+async function genereerTekst(k, p) {
+  k.querySelector(".body").outerHTML = `<div class="body hint">Bezig met schrijven…</div>`;
+  try { const d = await api({ ...p, stap: "tekst", niveau: k.dataset.niveau, woorden: k.dataset.woorden }); vulKaart(k, { titel: p.titel, tekst: d.tekst }); }
+  catch (e) { foutKaart(k, e.message, () => genereerTekst(k, p)); }
+}
 $("form").addEventListener("submit", async (e) => {
   e.preventDefault();
-  const gekozen = boxes().filter((b) => b.checked).map((b) => b.value);
+  const gekozen = boxes().filter((b) => b.checked);
   if (!gekozen.length) { $("status").textContent = "Vink minstens één leesniveau aan."; return; }
-  $("status").textContent = "";
-  const p = { onderwerp: $("onderwerp").value, leeftijd: $("leeftijd").value, woorden: $("woorden").value, soort: $("soort").value, extra: $("extra").value };
-  $("results").innerHTML = ""; $("toolbar").style.display = "flex"; $("go").disabled = true;
-  const kaarten = gekozen.map((n) => { const k = maakKaart(n); $("results").appendChild(k); return k; });
-  await Promise.all(kaarten.map((k) => genereer(k, p)));
+  const p = { onderwerp: $("onderwerp").value, leeftijd: $("leeftijd").value, soort: $("soort").value, extra: $("extra").value, moeilijkheid: $("moeilijkheid").value };
+  $("results").innerHTML = ""; $("toolbar").style.display = "none"; $("go").disabled = true; $("status").textContent = "Verhaallijn bedenken…";
+  try {
+    const v = await api({ ...p, stap: "verhaallijn" });
+    p.titel = v.titel || p.onderwerp; p.verhaallijn = v.verhaallijn;
+    $("status").textContent = "Teksten schrijven…"; $("toolbar").style.display = "flex";
+    const kaarten = gekozen.map((b) => { const k = maakKaart(b.value); k.dataset.woorden = b.parentElement.querySelector(".w").value; $("results").appendChild(k); return k; });
+    await Promise.all(kaarten.map((k) => genereerTekst(k, p)));
+    $("status").textContent = "";
+  } catch (err) { $("status").innerHTML = `<span class="err">${err.message}</span>`; }
   $("go").disabled = false;
 });
 
