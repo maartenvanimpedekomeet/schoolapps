@@ -1,9 +1,11 @@
 // Vercel serverfunctie. Twee stappen, zodat alle niveaus dezelfde verhaallijn volgen:
 //   stap "verhaallijn": titel + korte verhaallijn
 //   stap "tekst":       de volledige tekst voor één AVI-niveau
-// Vereist ANTHROPIC_API_KEY. Optioneel: ACCESS_CODE en ANTHROPIC_MODEL.
+// Provider: GEMINI_API_KEY (voorrang, optioneel GEMINI_MODEL) of anders ANTHROPIC_API_KEY (optioneel ANTHROPIC_MODEL).
+// Optioneel: ACCESS_CODE (toegangscode voor collega's).
 const { AVI_NIVEAUS } = require("../avi.js");
 const MODEL = process.env.ANTHROPIC_MODEL || "claude-sonnet-5-5";
+const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-2.5-flash";
 
 const soortNaam = (s) => (s === "informatief" ? "een informatieve tekst" : "een verhaal");
 
@@ -71,10 +73,22 @@ function parseerVerhaallijn(t) {
   return { titel: (m ? m[1] : "").replace(/\*\*/g, "").trim(), verhaallijn: (v || t).trim() };
 }
 
-async function vraag(key, prompt, maxTokens) {
+async function vraag(prompt, maxTokens) {
+  if (process.env.GEMINI_API_KEY) {
+    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(GEMINI_MODEL)}:generateContent`, {
+      method: "POST",
+      headers: { "content-type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY },
+      body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: prompt }] }], generationConfig: { maxOutputTokens: maxTokens * 3 } }),
+    });
+    const data = await r.json();
+    if (!r.ok) throw new Error(data?.error?.message || "Fout bij het genereren.");
+    const tekst = (data.candidates?.[0]?.content?.parts || []).map((x) => x.text || "").join("\n");
+    if (!tekst.trim()) throw new Error("Het model gaf geen tekst terug" + (data.candidates?.[0]?.finishReason ? ` (${data.candidates[0].finishReason})` : "") + ".");
+    return tekst;
+  }
   const r = await fetch("https://api.anthropic.com/v1/messages", {
     method: "POST",
-    headers: { "content-type": "application/json", "x-api-key": key, "anthropic-version": "2023-06-01" },
+    headers: { "content-type": "application/json", "x-api-key": process.env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01" },
     body: JSON.stringify({ model: MODEL, max_tokens: maxTokens, messages: [{ role: "user", content: prompt }] }),
   });
   const data = await r.json();
@@ -84,8 +98,7 @@ async function vraag(key, prompt, maxTokens) {
 
 async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).json({ fout: "Alleen POST is toegestaan." });
-  const key = process.env.ANTHROPIC_API_KEY;
-  if (!key) return res.status(500).json({ fout: "ANTHROPIC_API_KEY is niet ingesteld op de server." });
+  if (!process.env.GEMINI_API_KEY && !process.env.ANTHROPIC_API_KEY) return res.status(500).json({ fout: "Er is geen GEMINI_API_KEY of ANTHROPIC_API_KEY ingesteld op de server." });
   const b = typeof req.body === "string" ? JSON.parse(req.body || "{}") : req.body || {};
   if (process.env.ACCESS_CODE && b.toegangscode !== process.env.ACCESS_CODE) return res.status(401).json({ fout: "Toegangscode klopt niet." });
 
@@ -102,10 +115,10 @@ async function handler(req, res) {
   };
   if (!p.onderwerp) return res.status(400).json({ fout: "Vul een onderwerp in." });
   try {
-    if (b.stap === "verhaallijn") return res.status(200).json(parseerVerhaallijn(await vraag(key, promptVerhaallijn(p), 1000)));
+    if (b.stap === "verhaallijn") return res.status(200).json(parseerVerhaallijn(await vraag(promptVerhaallijn(p), 1000)));
     if (!AVI_NIVEAUS.some((n) => n.code === p.niveau)) return res.status(400).json({ fout: "Onbekend AVI-niveau." });
     if (!p.verhaallijn) return res.status(400).json({ fout: "Verhaallijn ontbreekt." });
-    return res.status(200).json({ tekst: opmaak(await vraag(key, promptTekst(p), 3000)) });
+    return res.status(200).json({ tekst: opmaak(await vraag(promptTekst(p), 3000)) });
   } catch (e) {
     return res.status(502).json({ fout: "Genereren mislukt: " + e.message });
   }
