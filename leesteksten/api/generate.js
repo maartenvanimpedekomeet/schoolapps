@@ -5,7 +5,7 @@
 // Optioneel: ACCESS_CODE (toegangscode voor collega's).
 const { AVI_NIVEAUS } = require("../avi.js");
 const MODEL = process.env.ANTHROPIC_MODEL || "claude-sonnet-5-5";
-const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
 
 const soortNaam = (s) => (s === "informatief" ? "een informatieve tekst" : "een verhaal");
 
@@ -46,7 +46,8 @@ function promptTekst(p) {
     "Opmaak:",
     "- Schrijf elke zin op een nieuwe regel. Zet nooit twee zinnen op dezelfde regel.",
     "- Gebruik geen titel, geen kopjes, geen opsomming en geen opmaaktekens. Begin meteen met de eerste zin.",
-    verhaal ? "- Gebruik veel directe rede (dialoog), zodat leerlingen intonatie en leestekens kunnen oefenen." : "",
+    verhaal ? "- Gebruik veel directe rede (dialoog), zodat leerlingen intonatie en leestekens kunnen oefenen. Zet gesproken woorden altijd tussen aanhalingstekens, bijvoorbeeld: \"Kijk eens naar buiten!\" roept Milan." : "",
+    "- Gebruik alleen bestaande Nederlandse woorden. Verzin geen woorden en vorm geen verkleinwoorden die niet bestaan.",
     "- Houd de inhoud passend voor de leeftijd van de leerlingen en schrijf geen feiten die niet kloppen.",
     "",
     "Antwoord alleen met de zinnen van de tekst.",
