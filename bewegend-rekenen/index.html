@@ -44,6 +44,7 @@
   .score{display:flex; align-items:center; gap:8px; padding:6px 16px; border-radius:14px; border:3px solid; font-size:30px; font-weight:900; min-width:96px; justify-content:center; transition:transform .15s;}
   .score.ok{color:var(--green-dark); border-color:var(--green); background:#e7f7ee;}
   .score.bad{color:var(--red-dark); border-color:var(--red); background:#fdecea;}
+  #question.missed{color:var(--red-dark);}
   .score.bump{transform:scale(1.25);}
   .ibtn{position:relative; width:56px; height:56px; border-radius:14px; border:3px solid var(--line); background:#f4f6f9; font-size:26px; display:flex; align-items:center; justify-content:center; cursor:pointer; overflow:hidden; flex-shrink:0;}
   .ibtn.on{background:var(--accent); color:#fff; border-color:var(--accent-dark);}
@@ -75,6 +76,20 @@
   #confirm .btns{display:flex; gap:16px; justify-content:center;}
   #confirm button{padding:20px 26px; font-size:24px; font-weight:800; border-radius:16px; border:3px solid var(--line); background:#f4f6f9; cursor:pointer;}
   #confirm #cYes{background:var(--accent); color:#fff; border-color:var(--accent-dark);}
+  .lives{font-size:30px; letter-spacing:2px; white-space:nowrap;}
+  .tempo{font-size:15px; font-weight:800; color:var(--muted); white-space:nowrap;}
+  .balloon{background:transparent !important; box-shadow:none; border-radius:0; overflow:visible;}
+  .balloon .inner{border-radius:50% 50% 50% 50% / 56% 56% 44% 44%; background:var(--c); box-shadow:inset -10px -12px 20px rgba(0,0,0,.2), inset 8px 8px 16px rgba(255,255,255,.4), 0 6px 12px rgba(0,0,0,.18); height:auto; position:absolute; left:0; top:0; width:100%;}
+  .balloon::before{content:''; position:absolute; left:50%; bottom:25px; width:0; height:0; border-left:9px solid transparent; border-right:9px solid transparent; border-bottom:14px solid var(--c); transform:translateX(-50%); z-index:0;}
+  .balloon::after{content:''; position:absolute; left:50%; bottom:0; width:2px; height:26px; background:#5b6678; transform:translateX(-50%);}
+  .balloon.win .inner{background:var(--green);}
+  #over{position:absolute; inset:0; background:rgba(20,35,58,.65); display:flex; align-items:center; justify-content:center; z-index:30;}
+  #over .box{background:#fff; border:4px solid var(--line); border-radius:20px; padding:30px 38px; text-align:center;}
+  #over .t{font-size:44px; font-weight:900; margin-bottom:10px;}
+  #over .res{font-size:26px; font-weight:700; margin-bottom:24px; line-height:1.4;}
+  #over .btns{display:flex; gap:16px; justify-content:center;}
+  #over button{padding:20px 26px; font-size:24px; font-weight:800; border-radius:16px; border:3px solid var(--line); background:#f4f6f9; cursor:pointer;}
+  #over #oAgain{background:var(--green); color:#fff; border-color:var(--green-dark);}
   #paused{position:absolute; inset:0; background:rgba(20,35,58,.55); color:#fff; display:flex; align-items:center; justify-content:center; font-size:64px; font-weight:900; z-index:10;}
 </style>
 </head>
@@ -88,7 +103,8 @@
     <div id="last" class="last hidden"></div>
 
     <div class="settings">
-      <div class="setting"><label>Aantal ballen</label><div class="seg" id="setCount"></div></div>
+      <div class="setting"><label>Spelvorm</label><div class="seg" id="setMode"></div></div>
+      <div class="setting" id="wrapCount"><label>Aantal ballen</label><div class="seg" id="setCount"></div></div>
       <div class="setting"><label>Snelheid</label><div class="seg" id="setSpeed"></div></div>
       <div class="setting"><label>Geluid</label><div class="seg" id="setSound"></div></div>
     </div>
@@ -102,6 +118,7 @@
   <div class="topbar">
     <button class="ibtn" id="btnMenu" title="Terug naar het menu">⌂</button>
     <div class="lvlname" id="lvlName"></div>
+    <div class="lives hidden" id="lives"></div>
     <div class="score ok">✓ <span id="okN">0</span></div>
     <div class="score bad">✗ <span id="badN">0</span></div>
     <button class="ibtn" id="btnPause" title="Pauze">⏸</button>
@@ -109,6 +126,13 @@
   <div id="field">
     <div id="question"></div>
     <div id="paused" class="hidden">⏸ Pauze</div>
+    <div id="over" class="hidden">
+      <div class="box">
+        <div class="t">Spel afgelopen!</div>
+        <div class="res" id="overRes"></div>
+        <div class="btns"><button id="oAgain">🎈 Nog eens</button><button id="oMenu">Naar menu</button></div>
+      </div>
+    </div>
     <div id="confirm" class="hidden">
       <div class="box">
         <div class="t">Terug naar het menu?</div>
@@ -241,7 +265,7 @@ const store = {
   get(k,d){ try{ const v = localStorage.getItem('bewegendrekenen.'+k); return v===null?d:JSON.parse(v); }catch(e){ return d; } },
   set(k,v){ try{ localStorage.setItem('bewegendrekenen.'+k, JSON.stringify(v)); }catch(e){} }
 };
-const settings = { count: store.get('count',6), speed: store.get('speed',1), sound: store.get('sound',true) };
+const settings = { mode: store.get('mode','ball'), count: store.get('count',6), speed: store.get('speed',1), sound: store.get('sound',true) };
 
 const $ = id => document.getElementById(id);
 function buildSeg(el, options, current, onPick){
@@ -253,6 +277,9 @@ function buildSeg(el, options, current, onPick){
     el.appendChild(b);
   });
 }
+function applyModeUI(){ $('wrapCount').classList.toggle('hidden', settings.mode==='ballon'); }
+buildSeg($('setMode'), [['ball','🎯 Ballen kris kras'],['ballon','🎈 Ballonnen (5 levens)']], settings.mode, v=>{settings.mode=v; store.set('mode',v); applyModeUI();});
+applyModeUI();
 buildSeg($('setCount'), [[4,'4'],[6,'6'],[8,'8'],[10,'10']], settings.count, v=>{settings.count=v; store.set('count',v);});
 buildSeg($('setSpeed'), [[0.5,'🐢 Traag'],[1,'Gemiddeld'],[1.8,'🚀 Snel']], settings.speed, v=>{settings.speed=v; store.set('speed',v);});
 buildSeg($('setSound'), [[true,'🔊 Aan'],[false,'🔇 Uit']], settings.sound, v=>{settings.sound=v; store.set('sound',v);});
@@ -335,11 +362,16 @@ const COLORS = ['#e8453c','#2f80ed','#27ae60','#f2994a','#9b51e0','#e0457b','#0e
 let G = null;           // spelstatus
 let rafId = 0, lastT = 0;
 
+const LIVES = 5, SPEEDUP = 1.07, MAXMUL = 3.2;
+function renderLives(){ $('lives').textContent = '❤️'.repeat(Math.max(0,G.lives)) + '🖤'.repeat(Math.max(0,LIVES-G.lives)); }
 function startGame(levelOrId){
   const lvl = typeof levelOrId === 'string' ? LEVELS[levelOrId] : levelOrId;
-  G = { lvl, ok:0, bad:0, q:null, prevText:'', balls:[], locked:false, paused:false };
+  G = { lvl, mode:settings.mode, ok:0, bad:0, q:null, prevText:'', balls:[], locked:false, paused:false, over:false,
+        lives:LIVES, speedMul:settings.speed, t:0 };
+  $('over').classList.add('hidden'); $('confirm').classList.add('hidden');
+  $('lives').classList.toggle('hidden', G.mode!=='ballon'); renderLives();
   $('menu').classList.add('hidden'); $('game').classList.remove('hidden');
-  $('lvlName').textContent = `${lvl.group}: ${lvl.name}`;
+  $('lvlName').textContent = `${G.mode==='ballon'?'🎈 ':''}${lvl.group}: ${lvl.name}`;
   $('okN').textContent = 0; $('badN').textContent = 0;
   $('paused').classList.add('hidden'); $('btnPause').classList.remove('on'); $('btnPause').textContent='⏸';
   // eerste keer geluid ontgrendelen (gebruikersgebaar)
@@ -376,6 +408,7 @@ function nextQuestion(){
   G.balls = []; G.locked = false;
   G.q = newQuestion();
   questionEl.textContent = G.q.text; questionEl.classList.remove('done');
+  if(G.mode==='ballon'){ spawnBalloons(); return; }
   const vals = makeChoices(G.q, settings.count);
   const size = ballSize(), W = field.clientWidth, H = field.clientHeight;
   const base = 130 * settings.speed * Math.min(1.4, Math.max(.6, Math.min(W,H)/700));
@@ -398,6 +431,27 @@ function nextQuestion(){
   });
 }
 
+function spawnBalloons(){
+  const W = field.clientWidth, H = field.clientHeight;
+  const size = Math.max(84, Math.min(165, Math.min(W/5.6, H*0.2))), bh = size*1.2;
+  const vals = makeChoices(G.q, 5), slots = shuffle([0,1,2,3,4]), slotW = W/5;
+  const speed = (H/15) * G.speedMul;                         // px per seconde (start: ± 15 s voor het hele scherm)
+  vals.forEach((v,i) => {
+    const el = document.createElement('div'); el.className='ball balloon';
+    el.style.width = size+'px'; el.style.height = (bh+34)+'px';
+    el.style.setProperty('--c', COLORS[i % COLORS.length]);
+    const digits = String(v).length;
+    el.style.fontSize = (size * (digits>=4 ? .34 : digits===3 ? .42 : .52)) + 'px';
+    el.innerHTML = `<div class="inner" style="height:${bh}px">${v}</div>`;
+    const baseX = Math.max(0, Math.min(W-size, slots[i]*slotW + (slotW-size)/2 + (Math.random()-.5)*slotW*.25));
+    const b = { el, v, size, h:bh+34, alive:true, correct: v===G.q.answer, balloon:true,
+      baseX, x:baseX, y: H + 10 + Math.random()*H*0.35, vy: speed*(0.92+Math.random()*0.16),
+      amp: 8+Math.random()*14, freq: .6+Math.random()*.6, ph: Math.random()*6.28 };
+    el.addEventListener('pointerdown', ev => { ev.preventDefault(); hit(b); });
+    field.appendChild(el); G.balls.push(b); place(b);
+  });
+}
+
 function place(b){ b.el.style.transform = `translate(${b.x}px,${b.y}px)`; }
 
 function loop(t){
@@ -405,6 +459,20 @@ function loop(t){
   const dt = Math.min(.05, (t-lastT)/1000); lastT = t;
   if(!G || G.paused) return;
   const W = field.clientWidth, H = field.clientHeight;
+  if(G.mode==='ballon'){
+    G.t += dt;
+    for(const b of G.balls){
+      if(!b.alive) continue;
+      b.y -= b.vy*dt;
+      b.x = Math.max(0, Math.min(W-b.size, b.baseX + Math.sin(G.t*b.freq*2 + b.ph)*b.amp));
+      place(b);
+      if(b.y < -b.h){            // bovenaan het scherm verdwenen
+        b.alive = false; b.el.remove();
+        if(b.correct && !G.locked) missed(b);
+      }
+    }
+    return;
+  }
   for(const b of G.balls){
     if(!b.alive && !b.floating) continue;
     b.x += b.vx*dt; b.y += b.vy*dt;
@@ -416,8 +484,15 @@ function loop(t){
 
 function bump(el){ el.classList.add('bump'); setTimeout(()=>el.classList.remove('bump'),180); }
 
+function later(ms, fn){ const g = G; setTimeout(() => { if(G===g && !g.over) fn(); }, ms); }
+
+function loseLife(){
+  G.bad++; $('badN').textContent = G.bad; bump($('badN').parentElement);
+  if(G.mode==='ballon'){ G.lives--; renderLives(); }
+}
+
 function hit(b){
-  if(!G || G.paused || G.locked || !b.alive) return;
+  if(!G || G.paused || G.locked || G.over || !b.alive) return;
   b.alive = false;
   if(b.correct){
     G.locked = true; G.ok++; $('okN').textContent = G.ok; bump($('okN').parentElement);
@@ -426,18 +501,37 @@ function hit(b){
     b.el.classList.add('win');
     G.balls.forEach(o => { if(o!==b && o.alive){ o.alive=false; o.el.classList.add('fade'); } });
     questionEl.textContent = G.q.text.replace('?', G.q.answer); questionEl.classList.add('done');
-    setTimeout(() => { if(G) nextQuestion(); }, 1100);
+    if(G.mode==='ballon') G.speedMul = Math.min(MAXMUL, G.speedMul*SPEEDUP);   // elke juiste keer iets sneller
+    later(1100, nextQuestion);
   } else {
-    G.bad++; $('badN').textContent = G.bad; bump($('badN').parentElement);
+    loseLife();
     soundBad();
     b.el.classList.add('pop');
     setTimeout(() => b.el.remove(), 400);
+    if(G.mode==='ballon' && G.lives<=0) gameOver();
   }
+}
+
+// ballonnen: de juiste ballon is bovenaan verdwenen
+function missed(b){
+  G.locked = true; soundBad();
+  loseLife();
+  G.balls.forEach(o => { if(o.alive){ o.alive=false; o.el.classList.add('fade'); } });
+  questionEl.textContent = G.q.text.replace('?', G.q.answer); questionEl.classList.add('missed');
+  if(G.lives<=0){ gameOver(); return; }
+  later(1500, () => { questionEl.classList.remove('missed'); nextQuestion(); });
+}
+
+function gameOver(){
+  G.over = true; G.locked = true;
+  questionEl.textContent = G.q.text.replace('?', G.q.answer);
+  $('overRes').innerHTML = `✓ ${G.ok} juiste antwoord${G.ok===1?'':'en'}<br>✗ ${G.bad} fout`;
+  setTimeout(() => { if(G && G.over) $('over').classList.remove('hidden'); }, 700);
 }
 
 /* ===== Pauze en terug naar menu ===== */
 $('btnPause').addEventListener('click', () => {
-  if(!G || !$('confirm').classList.contains('hidden')) return; G.paused = !G.paused;
+  if(!G || G.over || !$('confirm').classList.contains('hidden')) return; G.paused = !G.paused;
   $('paused').classList.toggle('hidden', !G.paused);
   $('btnPause').classList.toggle('on', G.paused);
   $('btnPause').textContent = G.paused ? '▶' : '⏸';
@@ -447,18 +541,20 @@ $('paused').addEventListener('pointerdown', () => $('btnPause').click());
 
 // menu-knop: eerst bevestigen (tegen per ongeluk tikken door leerlingen); spel staat intussen in pauze
 function askMenu(){
-  if(!G) return; G.paused = true; $('confirm').classList.remove('hidden');
+  if(!G || G.over) { if(G) toMenu(); return; } G.paused = true; $('confirm').classList.remove('hidden');
 }
 function closeConfirm(){ $('confirm').classList.add('hidden'); if(G){ G.paused = false; lastT = performance.now(); } }
 $('btnMenu').addEventListener('click', askMenu);
 $('cNo').addEventListener('click', closeConfirm);
+$('oAgain').addEventListener('click', () => { const l = G.lvl; startGame(l); });
+$('oMenu').addEventListener('click', () => { $('over').classList.add('hidden'); toMenu(); });
 $('cYes').addEventListener('click', () => { $('confirm').classList.add('hidden'); toMenu(); });
 
 function toMenu(){
   if(G){
     if(G.ok + G.bad > 0){
       const last = $('last');
-      last.textContent = `Laatste oefening (${G.lvl.name}): ${G.ok} juist, ${G.bad} fout`;
+      last.textContent = `Laatste ${G.mode==='ballon'?'ballonnenspel':'oefening'} (${G.lvl.name}): ${G.ok} juist, ${G.bad} fout`;
       last.classList.remove('hidden');
     }
   }
