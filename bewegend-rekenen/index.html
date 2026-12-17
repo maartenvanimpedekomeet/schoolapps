@@ -47,9 +47,6 @@
   .score.bump{transform:scale(1.25);}
   .ibtn{position:relative; width:56px; height:56px; border-radius:14px; border:3px solid var(--line); background:#f4f6f9; font-size:26px; display:flex; align-items:center; justify-content:center; cursor:pointer; overflow:hidden; flex-shrink:0;}
   .ibtn.on{background:var(--accent); color:#fff; border-color:var(--accent-dark);}
-  .ibtn .fill{position:absolute; left:0; bottom:0; width:100%; height:0; background:rgba(31,111,214,.45);}
-  .ibtn.holding .fill{animation:hold 0.9s linear forwards;}
-  @keyframes hold{to{height:100%;}}
   #field{flex:1; position:relative; overflow:hidden; touch-action:none; background:radial-gradient(circle at 30% 20%, #f7fbff 0%, #dcebf8 100%);}
   #question{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; text-align:center; font-weight:900; color:#1d3557; font-size:clamp(70px, 19vmin, 280px); letter-spacing:.02em; pointer-events:none; padding:0 20px; line-height:1.1;}
   #question.done{color:var(--green-dark);}
@@ -61,6 +58,23 @@
   @keyframes pop{0%{transform:scale(1);opacity:1} 30%{transform:scale(1.25) rotate(8deg);opacity:1} 100%{transform:scale(0);opacity:0}}
   @keyframes fade{to{transform:scale(.4);opacity:0}}
   @keyframes win{0%{transform:scale(1)} 40%{transform:scale(1.45)} 100%{transform:scale(1.2)}}
+  .picker{display:flex; flex-wrap:wrap; gap:14px 28px; background:#fff; border:3px solid var(--line); border-radius:14px; padding:14px 16px; align-items:flex-end;}
+  .chips{display:flex; gap:8px; flex-wrap:wrap;}
+  .chip{width:64px; height:64px; border-radius:14px; border:3px solid var(--line); background:#f4f6f9; font-size:26px; font-weight:800; cursor:pointer;}
+  .chip.active{background:var(--accent); color:#fff; border-color:var(--accent-dark);}
+  .presets{display:flex; gap:8px; flex-wrap:wrap;}
+  .preset{padding:12px 14px; border-radius:12px; border:3px solid var(--line); background:#f4f6f9; font-size:17px; font-weight:700; cursor:pointer;}
+  .preset:active,.chip:active{transform:scale(.95);}
+  .startbtn{background:var(--green); color:#fff; border-color:var(--green-dark); min-width:300px;}
+  .startbtn small{color:#e7f7ee;}
+  .startbtn:active{background:var(--green-dark);}
+  .startbtn:disabled{background:#e3e7ee; color:var(--muted); border-color:#b6bdc9; cursor:default;}
+  #confirm{position:absolute; inset:0; background:rgba(20,35,58,.6); display:flex; align-items:center; justify-content:center; z-index:20;}
+  #confirm .box{background:#fff; border:4px solid var(--line); border-radius:20px; padding:28px 32px; text-align:center;}
+  #confirm .t{font-size:34px; font-weight:900; margin-bottom:22px;}
+  #confirm .btns{display:flex; gap:16px; justify-content:center;}
+  #confirm button{padding:20px 26px; font-size:24px; font-weight:800; border-radius:16px; border:3px solid var(--line); background:#f4f6f9; cursor:pointer;}
+  #confirm #cYes{background:var(--accent); color:#fff; border-color:var(--accent-dark);}
   #paused{position:absolute; inset:0; background:rgba(20,35,58,.55); color:#fff; display:flex; align-items:center; justify-content:center; font-size:64px; font-weight:900; z-index:10;}
 </style>
 </head>
@@ -86,7 +100,7 @@
 <!-- ===== SPEL ===== -->
 <div id="game" class="hidden">
   <div class="topbar">
-    <button class="ibtn" id="btnMenu" title="Houd ingedrukt om naar het menu te gaan"><span class="fill"></span>⌂</button>
+    <button class="ibtn" id="btnMenu" title="Terug naar het menu">⌂</button>
     <div class="lvlname" id="lvlName"></div>
     <div class="score ok">✓ <span id="okN">0</span></div>
     <div class="score bad">✗ <span id="badN">0</span></div>
@@ -95,6 +109,12 @@
   <div id="field">
     <div id="question"></div>
     <div id="paused" class="hidden">⏸ Pauze</div>
+    <div id="confirm" class="hidden">
+      <div class="box">
+        <div class="t">Terug naar het menu?</div>
+        <div class="btns"><button id="cNo">Nee, verder spelen</button><button id="cYes">Ja, naar menu</button></div>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -151,12 +171,13 @@ const TEmTE_zb = () => { let a,b; do{ a=r(21,99); b=r(11,a-1);}while(units(b)>un
 const TEpTE_mb = () => { let a,b; do{ a=r(11,89); b=r(11,89);}while(units(a)+units(b)<10 || a+b>100); return plus(a,b,100); };
 const TEmTE_mb = () => { let a,b; do{ a=r(21,99); b=r(11,a-1);}while(units(b)<=units(a)); return min(a,b,100); };
 
-// ---- tafels
+// ---- tafels (de leerkracht kiest zelf welke tafels in het menu)
 function tafel(tabs, mode){ // mode: 'mal' | 'deel' | 'mix'
+  const maxMal = Math.max(...tabs)*10;
   return () => {
     const t = pick(tabs), k = r(1,10);
     const m = mode==='mix' ? pick(['mal','deel']) : mode;
-    if(m==='mal') return Math.random()<.5 ? mal(t,k,100) : mal(k,t,100);
+    if(m==='mal') return Math.random()<.5 ? mal(t,k,maxMal) : mal(k,t,maxMal);
     return deel(t*k,t,10);
   };
 }
@@ -199,14 +220,7 @@ const GROUPS = [
     { id:'t100tz',  name:'TE ± TE zonder brug',        sub:'24 + 35, 68 − 43', gen:either(TEpTE_zb,TEmTE_zb) },
     { id:'t100tb',  name:'TE ± TE met brug',           sub:'38 + 27, 63 − 28', gen:either(TEpTE_mb,TEmTE_mb) },
   ]},
-  { title:'Tafels', note:'Maal- en deeltafels', levels:[
-    { id:'tf2510',  name:'Tafels van 2, 5 en 10',      sub:'5 × 7 = ?',   gen:tafel([2,5,10],'mal') },
-    { id:'tf34',    name:'Tafels van 3 en 4',          sub:'4 × 6 = ?',   gen:tafel([3,4],'mal') },
-    { id:'tf6789',  name:'Tafels van 6, 7, 8 en 9',    sub:'7 × 8 = ?',   gen:tafel([6,7,8,9],'mal') },
-    { id:'tfall',   name:'Alle tafels',                sub:'× tot en met 10', gen:tafel([2,3,4,5,6,7,8,9,10],'mal') },
-    { id:'dtf',     name:'Deeltafels',                 sub:'42 ÷ 6 = ?',  gen:tafel([2,3,4,5,6,7,8,9,10],'deel') },
-    { id:'tfmix',   name:'Maal- en deeltafels (mix)',  sub:'× en ÷',      gen:tafel([2,3,4,5,6,7,8,9,10],'mix') },
-  ]},
+  { title:'Tafels', note:'Kies welke tafels aan bod komen', custom:true, levels:[] },
   { title:'Tot 1000', note:'Hele honderdtallen en tientallen tot HTE ± HTE', levels:[
     { id:'t1000a',  name:'Honderdtallen en tientallen', sub:'300 + 400, 540 − 40', gen:H_T_tallen },
     { id:'t1000b',  name:'HTE ± H of T',               sub:'347 + 200, 582 − 30',  gen:either(HTEpH_T,HTEmH_T) },
@@ -243,11 +257,14 @@ buildSeg($('setCount'), [[4,'4'],[6,'6'],[8,'8'],[10,'10']], settings.count, v=>
 buildSeg($('setSpeed'), [[0.5,'🐢 Traag'],[1,'Gemiddeld'],[1.8,'🚀 Snel']], settings.speed, v=>{settings.speed=v; store.set('speed',v);});
 buildSeg($('setSound'), [[true,'🔊 Aan'],[false,'🔇 Uit']], settings.sound, v=>{settings.sound=v; store.set('sound',v);});
 
+const tafelSel = new Set(store.get('tafels',[2,5,10]));
+let tafelMode = store.get('tafelMode','mal');
 // niveaus in het menu
 const groupsEl = $('groups');
 GROUPS.forEach(g => {
   const d = document.createElement('div'); d.className='group';
   d.innerHTML = `<h2>${g.title}</h2><p>${g.note}</p>`;
+  if(g.custom){ buildTafelPicker(d); groupsEl.appendChild(d); return; }
   const grid = document.createElement('div'); grid.className='levels';
   g.levels.forEach(l => {
     const b = document.createElement('button'); b.className='level';
@@ -257,6 +274,43 @@ GROUPS.forEach(g => {
   });
   d.appendChild(grid); groupsEl.appendChild(d);
 });
+
+/* ================= Tafelkeuze ================= */
+function buildTafelPicker(box){
+  box.insertAdjacentHTML('beforeend', `
+    <div class="picker">
+      <div class="setting"><label>Welke tafels?</label><div class="chips" id="tafChips"></div></div>
+      <div class="setting"><label>Snelkeuze</label><div class="presets" id="tafPresets"></div></div>
+      <div class="setting"><label>Soort oefeningen</label><div class="seg" id="tafMode"></div></div>
+      <button class="level startbtn" id="tafStart"></button>
+    </div>`);
+  const chips = box.querySelector('#tafChips'), start = box.querySelector('#tafStart');
+  const label = () => {
+    const t = [...tafelSel].sort((a,b)=>a-b);
+    const w = {mal:'maaltafels', deel:'deeltafels', mix:'maal- en deeltafels'}[tafelMode];
+    start.disabled = !t.length;
+    start.innerHTML = t.length ? `▶ Start: ${w} van ${t.join(', ')}<small>${tafelMode==='deel'?'42 ÷ 6 = ?':tafelMode==='mal'?'7 × 6 = ?':'7 × 6 = ?  /  42 ÷ 6 = ?'}</small>` : 'Kies minstens één tafel';
+  };
+  const refresh = () => { [...chips.children].forEach(c => c.classList.toggle('active', tafelSel.has(+c.dataset.t))); store.set('tafels',[...tafelSel]); label(); };
+  for(let t=1;t<=10;t++){
+    const c = document.createElement('button'); c.className='chip'; c.textContent=t; c.dataset.t=t;
+    c.addEventListener('click', () => { tafelSel.has(t) ? tafelSel.delete(t) : tafelSel.add(t); refresh(); });
+    chips.appendChild(c);
+  }
+  const presets = box.querySelector('#tafPresets');
+  [['2, 5, 10',[2,5,10]],['3, 4',[3,4]],['6 t.e.m. 9',[6,7,8,9]],['Alle (1–10)',[1,2,3,4,5,6,7,8,9,10]],['Wissen',[]]].forEach(([name,arr]) => {
+    const b = document.createElement('button'); b.className='preset'; b.textContent=name;
+    b.addEventListener('click', () => { tafelSel.clear(); arr.forEach(x=>tafelSel.add(x)); refresh(); });
+    presets.appendChild(b);
+  });
+  buildSeg(box.querySelector('#tafMode'), [['mal','× Maaltafels'],['deel','÷ Deeltafels'],['mix','× en ÷ samen']], tafelMode, v => { tafelMode=v; store.set('tafelMode',v); label(); });
+  start.addEventListener('click', () => {
+    const t = [...tafelSel].sort((a,b)=>a-b); if(!t.length) return;
+    const w = {mal:'Maaltafels', deel:'Deeltafels', mix:'Maal- en deeltafels'}[tafelMode];
+    startGame({ id:'tafels', group:'Tafels', name:`${w} van ${t.join(', ')}`, gen:tafel(t, tafelMode) });
+  });
+  refresh();
+}
 
 /* ================= Geluid ================= */
 let actx = null;
@@ -281,8 +335,8 @@ const COLORS = ['#e8453c','#2f80ed','#27ae60','#f2994a','#9b51e0','#e0457b','#0e
 let G = null;           // spelstatus
 let rafId = 0, lastT = 0;
 
-function startGame(levelId){
-  const lvl = LEVELS[levelId];
+function startGame(levelOrId){
+  const lvl = typeof levelOrId === 'string' ? LEVELS[levelOrId] : levelOrId;
   G = { lvl, ok:0, bad:0, q:null, prevText:'', balls:[], locked:false, paused:false };
   $('menu').classList.add('hidden'); $('game').classList.remove('hidden');
   $('lvlName').textContent = `${lvl.group}: ${lvl.name}`;
@@ -383,7 +437,7 @@ function hit(b){
 
 /* ===== Pauze en terug naar menu ===== */
 $('btnPause').addEventListener('click', () => {
-  if(!G) return; G.paused = !G.paused;
+  if(!G || !$('confirm').classList.contains('hidden')) return; G.paused = !G.paused;
   $('paused').classList.toggle('hidden', !G.paused);
   $('btnPause').classList.toggle('on', G.paused);
   $('btnPause').textContent = G.paused ? '▶' : '⏸';
@@ -391,14 +445,14 @@ $('btnPause').addEventListener('click', () => {
 });
 $('paused').addEventListener('pointerdown', () => $('btnPause').click());
 
-// menu-knop: ingedrukt houden (tegen per ongeluk tikken door leerlingen)
-(function(){
-  const btn = $('btnMenu'); let timer = null;
-  const start = e => { e.preventDefault(); btn.classList.add('holding'); timer = setTimeout(() => { stop(); toMenu(); }, 900); };
-  const stop = () => { clearTimeout(timer); btn.classList.remove('holding'); };
-  btn.addEventListener('pointerdown', start);
-  ['pointerup','pointerleave','pointercancel'].forEach(ev => btn.addEventListener(ev, stop));
-})();
+// menu-knop: eerst bevestigen (tegen per ongeluk tikken door leerlingen); spel staat intussen in pauze
+function askMenu(){
+  if(!G) return; G.paused = true; $('confirm').classList.remove('hidden');
+}
+function closeConfirm(){ $('confirm').classList.add('hidden'); if(G){ G.paused = false; lastT = performance.now(); } }
+$('btnMenu').addEventListener('click', askMenu);
+$('cNo').addEventListener('click', closeConfirm);
+$('cYes').addEventListener('click', () => { $('confirm').classList.add('hidden'); toMenu(); });
 
 function toMenu(){
   if(G){
